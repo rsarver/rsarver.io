@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Sarver</title>
+<meta name="description" content="Ryan Sarver, investor and operator in Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --sky: #26365a;
+  --night: #161e31;
+  --brick: #0f1524;
+  --lamp: #f2c14e;
+  --lamp-soft: #f7d98c;
+  --pale: #e9edf5;
+  --dim: #9fabc4;
+  --pane: #2e3b5c;
+  --rule: rgba(233,237,245,.16);
+}
+* { box-sizing: border-box; }
+html { background: var(--night); color: var(--pale); }
+body { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-optical-sizing: auto; font-size: 1.125rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--lamp); color: var(--brick); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; border-radius: 2px; }
+
+.dusk { background: var(--sky); padding-top: clamp(3rem, 9vh, 6rem); }
+.intro { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; align-items: end; }
+h1 { font-size: clamp(3.4rem, 9vw, 6rem); font-weight: 800; line-height: .9; letter-spacing: -.035em; margin: 0; }
+.intro p { margin: 0; font-size: 1.15rem; color: var(--pale); }
+.intro p + p { margin-top: .7rem; color: var(--dim); font-size: 1.05rem; }
+
+.street { display: block; width: 100%; max-width: 80rem; margin: 2.5rem auto 0; height: auto; overflow: visible; }
+.street .water { fill: var(--night); }
+.street .quay { fill: #34425f; }
+.street .body { fill: var(--brick); }
+.street .w { fill: var(--pane); transition: fill .5s ease-out; }
+.street .w.on { fill: var(--lamp); }
+.street .door { fill: #263252; }
+.street .num { fill: var(--dim); font: 600 14px "Bricolage Grotesque", sans-serif; }
+.street .r { fill: var(--lamp); opacity: 0; transition: opacity .6s ease-out; }
+.street .lit .r { opacity: .35; }
+.street .sign { fill: var(--dim); font: 600 21px "Bricolage Grotesque", sans-serif; transition: fill .3s ease-out; }
+.street .house:hover .w, .street .house:focus-visible .w { fill: var(--lamp-soft); }
+.street .house:hover .sign, .street .house:focus-visible .sign { fill: var(--lamp); }
+.street .house:focus-visible { outline: none; }
+.street .house:focus-visible .body { stroke: var(--lamp); stroke-width: 3; }
+
+main { max-width: 52rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem) 4rem; }
+section { padding-top: 4.5rem; }
+h2 { display: flex; align-items: baseline; gap: .8rem; font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 1.25rem; }
+h2 .no { font-size: 1rem; font-weight: 600; color: var(--lamp); }
+
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.list a { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.list .t { font-weight: 600; font-size: 1.2rem; line-height: 1.35; }
+.list .d { color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.list .note { display: block; font-weight: 400; font-size: 1rem; color: var(--dim); margin-top: .2rem; }
+.list a:hover .t, .list a:focus-visible .t { color: var(--lamp); }
+
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.logos a { display: grid; place-items: center; height: 6rem; background: var(--night); transition: background .3s ease-out; }
+.logos a:hover, .logos a:focus-visible { background: #1d2740; }
+.logo { display: block; background: var(--pale); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; transition: background .3s ease-out; }
+.logos a:hover .logo, .logos a:focus-visible .logo { background: var(--lamp); }
+
+.links { display: flex; gap: 2rem; font-size: 1.3rem; font-weight: 600; }
+.links a { border-bottom: 2px solid var(--lamp); padding-bottom: .1rem; }
+.links a:hover { color: var(--lamp); }
+footer { margin-top: 5rem; color: var(--dim); font-size: .95rem; }
+
+@media (max-width: 720px) {
+  .intro { grid-template-columns: 1fr; }
+  .street .sign, .street .num { display: none; }
+  .logos { grid-template-columns: repeat(2, 1fr); }
+  .list a { flex-direction: column; gap: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .street .w, .street .r { transition: none; } }
+</style>
+</head>
+<body>
+<header class="dusk">
+  <div class="intro">
+    <h1>Ryan<br>Sarver</h1>
+    <div>
+      <p>Investor and operator in Amsterdam. I led the developer platform at Twitter, then spent years as a partner at Redpoint Ventures backing founders.</p>
+      <p>These days I invest in founders and build small things with AI to see what's possible.</p>
+    </div>
+  </div>
+  <svg class="street" viewBox="0 0 1200 540" role="img" aria-label="A row of Amsterdam canal houses at dusk. Each house links to a section.">
+<rect class="water" x="0" y="440" width="1200" height="100"/>
+<rect class="quay" x="0" y="440" width="1200" height="6"/>
+<a class="house" href="#making" aria-label="Things I'm making"><path class="body" d="M40,440 V190 L40.0,190.0 L50.5,190.0 L50.5,168.0 L71.5,168.0 L71.5,146.0 L92.5,146.0 L92.5,124.0 L113.5,124.0 L113.5,102.0 L126.1,102.0 L126.1,80.0 L163.9,80.0 L163.9,102.0 L176.5,102.0 L176.5,124.0 L197.5,124.0 L197.5,146.0 L218.5,146.0 L218.5,168.0 L239.5,168.0 L239.5,190.0 L250.0,190.0 V440 Z"/><rect class="w" x="79.5" y="212.0" width="30.2" height="34" rx="2"/><rect class="w" x="129.9" y="212.0" width="30.2" height="34" rx="2"/><rect class="w" x="180.3" y="212.0" width="30.2" height="34" rx="2"/><rect class="w" x="79.5" y="265.3" width="30.2" height="34" rx="2"/><rect class="w" x="129.9" y="265.3" width="30.2" height="34" rx="2"/><rect class="w" x="180.3" y="265.3" width="30.2" height="34" rx="2"/><rect class="w" x="79.5" y="318.7" width="30.2" height="34" rx="2"/><rect class="w" x="129.9" y="318.7" width="30.2" height="34" rx="2"/><rect class="w" x="180.3" y="318.7" width="30.2" height="34" rx="2"/><rect class="w" x="133.0" y="120.0" width="24" height="30" rx="2"/><rect class="door" x="129.0" y="388" width="32" height="52" rx="14"/><text class="num" x="145.0" y="382" text-anchor="middle">1</text><g class="refl"><rect class="r" x="79.5" y="458.0" width="30.2" height="3"/><rect class="r" x="129.9" y="458.0" width="30.2" height="3"/><rect class="r" x="79.5" y="472.0" width="30.2" height="3"/><rect class="r" x="129.9" y="472.0" width="30.2" height="3"/><rect class="r" x="180.3" y="472.0" width="30.2" height="3"/><rect class="r" x="79.5" y="486.0" width="30.2" height="3"/><rect class="r" x="129.9" y="486.0" width="30.2" height="3"/><rect class="r" x="180.3" y="486.0" width="30.2" height="3"/></g><text class="sign" x="145.0" y="520" text-anchor="middle">Things I'm making</text></a><a class="house" href="#investments" aria-label="Investments"><path class="body" d="M262,440 V150 L262.0,150.0 L294.4,140.0 L319.6,120.0 L319.6,40.0 L352.0,20.0 L384.4,40.0 L384.4,120.0 L409.6,140.0 L442.0,150.0 V440 Z"/><rect class="w" x="295.8" y="172.0" width="25.9" height="34" rx="2"/><rect class="w" x="339.0" y="172.0" width="25.9" height="34" rx="2"/><rect class="w" x="382.2" y="172.0" width="25.9" height="34" rx="2"/><rect class="w" x="295.8" y="222.0" width="25.9" height="34" rx="2"/><rect class="w" x="339.0" y="222.0" width="25.9" height="34" rx="2"/><rect class="w" x="382.2" y="222.0" width="25.9" height="34" rx="2"/><rect class="w" x="295.8" y="272.0" width="25.9" height="34" rx="2"/><rect class="w" x="339.0" y="272.0" width="25.9" height="34" rx="2"/><rect class="w" x="382.2" y="272.0" width="25.9" height="34" rx="2"/><rect class="w" x="295.8" y="322.0" width="25.9" height="34" rx="2"/><rect class="w" x="339.0" y="322.0" width="25.9" height="34" rx="2"/><rect class="w" x="382.2" y="322.0" width="25.9" height="34" rx="2"/><rect class="w" x="340.0" y="80.0" width="24" height="30" rx="2"/><rect class="door" x="336.0" y="388" width="32" height="52" rx="14"/><text class="num" x="352.0" y="382" text-anchor="middle">2</text><g class="refl"><rect class="r" x="295.8" y="458.0" width="25.9" height="3"/><rect class="r" x="339.0" y="458.0" width="25.9" height="3"/><rect class="r" x="382.2" y="458.0" width="25.9" height="3"/><rect class="r" x="295.8" y="472.0" width="25.9" height="3"/><rect class="r" x="382.2" y="472.0" width="25.9" height="3"/><rect class="r" x="295.8" y="486.0" width="25.9" height="3"/></g><text class="sign" x="352.0" y="520" text-anchor="middle">Investments</text></a><a class="house" href="#twitter" aria-label="From Twitter"><path class="body" d="M454,440 V210 C454,170 504.0,180 514.0,120 C519.0,80 554.0,70 574.0,60 C594.0,70 629.0,80 634.0,120 C644.0,180 694,170 694,210 V440 Z"/><rect class="w" x="496.2" y="232.0" width="25.9" height="34" rx="2"/><rect class="w" x="539.4" y="232.0" width="25.9" height="34" rx="2"/><rect class="w" x="582.6" y="232.0" width="25.9" height="34" rx="2"/><rect class="w" x="625.8" y="232.0" width="25.9" height="34" rx="2"/><rect class="w" x="496.2" y="278.7" width="25.9" height="34" rx="2"/><rect class="w" x="539.4" y="278.7" width="25.9" height="34" rx="2"/><rect class="w" x="582.6" y="278.7" width="25.9" height="34" rx="2"/><rect class="w" x="625.8" y="278.7" width="25.9" height="34" rx="2"/><rect class="w" x="496.2" y="325.3" width="25.9" height="34" rx="2"/><rect class="w" x="539.4" y="325.3" width="25.9" height="34" rx="2"/><rect class="w" x="582.6" y="325.3" width="25.9" height="34" rx="2"/><rect class="w" x="625.8" y="325.3" width="25.9" height="34" rx="2"/><rect class="w" x="562.0" y="140.0" width="24" height="30" rx="2"/><rect class="door" x="558.0" y="388" width="32" height="52" rx="14"/><text class="num" x="574.0" y="382" text-anchor="middle">3</text><g class="refl"><rect class="r" x="539.4" y="458.0" width="25.9" height="3"/><rect class="r" x="625.8" y="458.0" width="25.9" height="3"/><rect class="r" x="539.4" y="472.0" width="25.9" height="3"/><rect class="r" x="582.6" y="472.0" width="25.9" height="3"/><rect class="r" x="625.8" y="472.0" width="25.9" height="3"/><rect class="r" x="496.2" y="486.0" width="25.9" height="3"/><rect class="r" x="582.6" y="486.0" width="25.9" height="3"/></g><text class="sign" x="574.0" y="520" text-anchor="middle">From Twitter</text></a><a class="house" href="#elsewhere" aria-label="Elsewhere"><path class="body" d="M706,440 V170 L706.0,170.0 L706.0,160.0 L771.0,110.0 L771.0,70.0 L791.0,70.0 L791.0,50.0 L811.0,50.0 L811.0,70.0 L831.0,70.0 L831.0,110.0 L896.0,160.0 L896.0,170.0 V440 Z"/><rect class="w" x="741.7" y="192.0" width="27.4" height="34" rx="2"/><rect class="w" x="787.3" y="192.0" width="27.4" height="34" rx="2"/><rect class="w" x="832.9" y="192.0" width="27.4" height="34" rx="2"/><rect class="w" x="741.7" y="237.0" width="27.4" height="34" rx="2"/><rect class="w" x="787.3" y="237.0" width="27.4" height="34" rx="2"/><rect class="w" x="832.9" y="237.0" width="27.4" height="34" rx="2"/><rect class="w" x="741.7" y="282.0" width="27.4" height="34" rx="2"/><rect class="w" x="787.3" y="282.0" width="27.4" height="34" rx="2"/><rect class="w" x="832.9" y="282.0" width="27.4" height="34" rx="2"/><rect class="w" x="741.7" y="327.0" width="27.4" height="34" rx="2"/><rect class="w" x="787.3" y="327.0" width="27.4" height="34" rx="2"/><rect class="w" x="832.9" y="327.0" width="27.4" height="34" rx="2"/><rect class="w" x="789.0" y="100.0" width="24" height="30" rx="2"/><rect class="door" x="785.0" y="388" width="32" height="52" rx="14"/><text class="num" x="801.0" y="382" text-anchor="middle">4</text><g class="refl"><rect class="r" x="787.3" y="458.0" width="27.4" height="3"/><rect class="r" x="832.9" y="458.0" width="27.4" height="3"/><rect class="r" x="741.7" y="472.0" width="27.4" height="3"/><rect class="r" x="787.3" y="472.0" width="27.4" height="3"/><rect class="r" x="832.9" y="472.0" width="27.4" height="3"/><rect class="r" x="787.3" y="486.0" width="27.4" height="3"/><rect class="r" x="832.9" y="486.0" width="27.4" height="3"/></g><text class="sign" x="801.0" y="520" text-anchor="middle">Elsewhere</text></a><a class="house" href="/lab/voc/" aria-label="Listen to the VOC episode"><path class="body" d="M908,440 V200 L902.0,200.0 L902.0,186.0 L1164.0,186.0 L1164.0,200.0 V440 Z"/><rect class="w" x="952.0" y="222.0" width="27.0" height="34" rx="2"/><rect class="w" x="997.0" y="222.0" width="27.0" height="34" rx="2"/><rect class="w" x="1042.0" y="222.0" width="27.0" height="34" rx="2"/><rect class="w" x="1087.0" y="222.0" width="27.0" height="34" rx="2"/><rect class="w" x="952.0" y="272.0" width="27.0" height="34" rx="2"/><rect class="w" x="997.0" y="272.0" width="27.0" height="34" rx="2"/><rect class="w" x="1042.0" y="272.0" width="27.0" height="34" rx="2"/><rect class="w" x="1087.0" y="272.0" width="27.0" height="34" rx="2"/><rect class="w" x="952.0" y="322.0" width="27.0" height="34" rx="2"/><rect class="w" x="997.0" y="322.0" width="27.0" height="34" rx="2"/><rect class="w" x="1042.0" y="322.0" width="27.0" height="34" rx="2"/><rect class="w" x="1087.0" y="322.0" width="27.0" height="34" rx="2"/><rect class="door" x="1017.0" y="388" width="32" height="52" rx="14"/><text class="num" x="1033.0" y="382" text-anchor="middle">5</text><g class="refl"><rect class="r" x="997.0" y="458.0" width="27.0" height="3"/><rect class="r" x="1042.0" y="458.0" width="27.0" height="3"/><rect class="r" x="997.0" y="472.0" width="27.0" height="3"/><rect class="r" x="1087.0" y="472.0" width="27.0" height="3"/><rect class="r" x="1042.0" y="486.0" width="27.0" height="3"/></g><text class="sign" x="1033.0" y="520" text-anchor="middle">Listen</text></a>
+</svg>
+</header>
+
+<main>
+  <section id="making">
+    <h2><span class="no">No. 1</span>Things I'm making</h2>
+    <ul class="list">
+      <li><a href="/lab/voc/"><span class="t">The Company That Owned the Spice Trade<span class="note">An AI-produced history deep-dive on the Dutch East India Company. Chapter 1 is up.</span></span><span class="d">13 min</span></a></li>
+    </ul>
+  </section>
+
+  <section id="investments">
+    <h2><span class="no">No. 2</span>Investments</h2>
+    <ul class="logos">
+      <li><a href="https://www.figma.com" aria-label="Figma"><span class="logo" style="--src:url(/assets/logos/figma.svg);width:7rem;height:1.7rem"></span></a></li>
+      <li><a href="https://telegram.org" aria-label="Telegram"><span class="logo" style="--src:url(/assets/logos/telegram.svg);width:8.5rem;height:1.9rem"></span></a></li>
+      <li><a href="https://www.loom.com" aria-label="Loom"><span class="logo" style="--src:url(/assets/logos/loom.png);width:6.5rem;height:1.9rem"></span></a></li>
+      <li><a href="https://www.hims.com" aria-label="Hims &amp; Hers"><span class="logo" style="--src:url(/assets/logos/hims.png);width:5.5rem;height:1.8rem"></span></a></li>
+      <li><a href="https://shield.ai" aria-label="Shield AI"><span class="logo" style="--src:url(/assets/logos/shield-ai.png);width:7.5rem;height:1.7rem"></span></a></li>
+      <li><a href="https://poolside.ai" aria-label="Poolside"><span class="logo" style="--src:url(/assets/logos/poolside.png);width:8rem;height:1.5rem"></span></a></li>
+      <li><a href="https://warp.xyz" aria-label="Warp Sciences"><span class="logo" style="--src:url(/assets/logos/warp-sciences.png);width:7.5rem;height:1.7rem"></span></a></li>
+      <li><a href="https://www.flexe.com" aria-label="Flexe"><span class="logo" style="--src:url(/assets/logos/flexe.png);width:5.5rem;height:1.5rem"></span></a></li>
+    </ul>
+  </section>
+
+  <section id="twitter">
+    <h2><span class="no">No. 3</span>From Twitter</h2>
+    <ul class="list">
+      <li><a href="https://twitter.com/rsarver/status/2041148425366843500"><span class="t">How I built a chief of staff on OpenClaw that's better than any human I've hired</span><span class="d">Apr 2026</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/2133135858593133000"><span class="t">I wanted to hide a few cables. My AI and I ended up designing a custom desk.</span><span class="d">Dec 2026</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/1514669167131066371"><span class="t">Why hasn't Twitter's product improved much over the years?</span><span class="d">Apr 2022</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/1239992147278888960"><span class="t">Launching #SFHospitalMeals to feed ER and ICU staff</span><span class="d">Mar 2020</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/1246410860345487361"><span class="t">Is a day of Zoom meetings more tiring than a day in the office?</span><span class="d">Apr 2020</span></a></li>
+    </ul>
+  </section>
+
+  <section id="elsewhere">
+    <h2><span class="no">No. 4</span>Elsewhere</h2>
+    <p class="links"><a href="https://twitter.com/rsarver">Twitter</a><a href="https://github.com/rsarver">GitHub</a></p>
+  </section>
+
+  <footer>Ryan Sarver, Amsterdam</footer>
+</main>
+<script>
+(() => {
+  const wins = [...document.querySelectorAll('.street .w')];
+  const houses = [...document.querySelectorAll('.street .house')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Light about two thirds of the windows, in a random order, as if the street is coming home at dusk.
+  const order = wins.map(w => [Math.random(), w]).sort((a, b) => a[0] - b[0]).map(p => p[1]).filter(() => Math.random() < .68);
+  const light = () => { houses.forEach(h => h.classList.add('lit')); };
+  if (reduce || location.hash === '#lit') { order.forEach(w => w.classList.add('on')); light(); return; }
+  order.forEach((w, i) => setTimeout(() => w.classList.add('on'), 350 + i * 45));
+  setTimeout(light, 350 + order.length * 45);
+})();
+</script>
+</body>
+</html>

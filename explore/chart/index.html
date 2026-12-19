@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Sarver</title>
+<meta name="description" content="Ryan Sarver, investor and operator in Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --sea: #cfe0d9;
+  --sea-deep: #b9d0c7;
+  --ink: #2a2118;
+  --ink-soft: #5b4d3d;
+  --red: #a8322d;
+  --gold: #b8862f;
+  --rule: rgba(42,33,24,.22);
+}
+* { box-sizing: border-box; }
+html { background: var(--sea); color: var(--ink); }
+body { margin: 0; font-family: "EB Garamond", Garamond, serif; font-size: 1.2rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--red); color: var(--sea); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+.top { position: relative; max-width: 84rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); }
+.chart { display: block; width: 100%; height: auto; }
+.chart .sea { fill: var(--sea); }
+.chart .rh { stroke: var(--ink); stroke-width: .5; opacity: .28; }
+.chart .rh.main { stroke: var(--red); opacity: .45; stroke-width: .8; }
+.chart .frame { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.chart .deg { fill: var(--ink); }
+.chart .star { fill: var(--gold); stroke: var(--ink); stroke-width: 1; }
+.chart .hub { fill: var(--red); }
+.chart .n { font: 20px "IM Fell English", serif; fill: var(--ink); }
+.chart .route { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 10 8; }
+.chart .port { fill: var(--ink); }
+.chart .place { font: 26px "IM Fell English", serif; fill: var(--ink); }
+.chart .buoy { fill: var(--sea); stroke: var(--red); stroke-width: 3; transition: fill .25s ease-out; }
+.chart .lab { font: 24px "IM Fell English", serif; fill: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+.chart .stop:hover .buoy, .chart .stop:focus-visible .buoy { fill: var(--red); }
+.chart .stop:hover .lab { fill: var(--red); }
+.chart .stop:focus-visible { outline: none; }
+.chart .stop:focus-visible .lab { fill: var(--red); }
+
+.cartouche { position: absolute; top: clamp(3.2rem, 7vw, 5.5rem); left: clamp(3rem, 7vw, 6rem); max-width: 26rem; background: var(--sea); padding: 1.2rem 1.4rem; border: 1px solid var(--ink); box-shadow: 0 0 0 5px var(--sea), 0 0 0 6px var(--ink); }
+h1 { font-family: "IM Fell English", serif; font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: .95; letter-spacing: -.01em; margin: 0 0 .7rem; }
+.cartouche p { margin: 0; font-size: 1.1rem; line-height: 1.45; }
+.cartouche p + p { margin-top: .5rem; color: var(--ink-soft); }
+
+main { max-width: 46rem; margin: 0 auto; padding: 1rem clamp(1.25rem, 4vw, 3rem) 4rem; }
+section { padding-top: 4rem; }
+h2 { font-family: "IM Fell English", serif; font-weight: 400; font-size: 2.2rem; line-height: 1.1; margin: 0 0 1rem; display: flex; align-items: center; gap: .7rem; }
+h2::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; border: 3px solid var(--red); flex: none; }
+
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.list a { display: flex; justify-content: space-between; gap: 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+.list .t { font-weight: 500; font-size: 1.25rem; line-height: 1.35; }
+.list .d { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: oldstyle-nums; }
+.list .note { display: block; font-weight: 400; font-size: 1.05rem; color: var(--ink-soft); margin-top: .15rem; }
+.list a:hover .t, .list a:focus-visible .t { color: var(--red); }
+
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.logos a { display: grid; place-items: center; height: 5.5rem; background: var(--sea); transition: background .25s ease-out; }
+.logos a:hover, .logos a:focus-visible { background: var(--sea-deep); }
+.logo { display: block; background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.logos a:hover .logo { background: var(--red); }
+
+.links { display: flex; gap: 2rem; font-size: 1.35rem; }
+.links a { border-bottom: 2px solid var(--red); }
+.links a:hover { color: var(--red); }
+footer { margin-top: 5rem; color: var(--ink-soft); font-size: 1rem; }
+
+@media (max-width: 760px) {
+  .cartouche { position: static; max-width: none; margin: 0 0 1.5rem; box-shadow: none; border: 0; padding: 1.5rem 0 0; background: none; }
+  .chart .place, .chart .lab { font-size: 44px; }
+  .logos { grid-template-columns: repeat(2, 1fr); }
+  .list a { flex-direction: column; gap: .1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chart .route.draw { animation: sail 2.4s cubic-bezier(.16,1,.3,1) .3s both; }
+  @keyframes sail { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="cartouche">
+    <h1>Ryan Sarver</h1>
+    <p>Investor and operator in Amsterdam. I led the developer platform at Twitter, then spent years as a partner at Redpoint Ventures backing founders.</p>
+    <p>These days I invest in founders and build small things with AI to see what's possible.</p>
+  </div>
+  <svg class="chart" viewBox="0 0 1200 620" role="img" aria-label="A sea chart with a route drawn from San Francisco to Amsterdam. Three stops along the route link to sections of the page.">
+<rect class="sea" x="0" y="0" width="1200" height="620"/>
+<clipPath id="inner"><rect x="20" y="20" width="1160" height="580"/></clipPath>
+<g clip-path="url(#inner)"><line class="rh main" x1="560" y1="170" x2="2160" y2="170"/><line class="rh" x1="560" y1="170" x2="2129" y2="482"/><line class="rh" x1="560" y1="170" x2="2038" y2="782"/><line class="rh" x1="560" y1="170" x2="1890" y2="1059"/><line class="rh main" x1="560" y1="170" x2="1691" y2="1301"/><line class="rh" x1="560" y1="170" x2="1449" y2="1500"/><line class="rh" x1="560" y1="170" x2="1172" y2="1648"/><line class="rh" x1="560" y1="170" x2="872" y2="1739"/><line class="rh main" x1="560" y1="170" x2="560" y2="1770"/><line class="rh" x1="560" y1="170" x2="248" y2="1739"/><line class="rh" x1="560" y1="170" x2="-52" y2="1648"/><line class="rh" x1="560" y1="170" x2="-329" y2="1500"/><line class="rh main" x1="560" y1="170" x2="-571" y2="1301"/><line class="rh" x1="560" y1="170" x2="-770" y2="1059"/><line class="rh" x1="560" y1="170" x2="-918" y2="782"/><line class="rh" x1="560" y1="170" x2="-1009" y2="482"/><line class="rh main" x1="560" y1="170" x2="-1040" y2="170"/><line class="rh" x1="560" y1="170" x2="-1009" y2="-142"/><line class="rh" x1="560" y1="170" x2="-918" y2="-442"/><line class="rh" x1="560" y1="170" x2="-770" y2="-719"/><line class="rh main" x1="560" y1="170" x2="-571" y2="-961"/><line class="rh" x1="560" y1="170" x2="-329" y2="-1160"/><line class="rh" x1="560" y1="170" x2="-52" y2="-1308"/><line class="rh" x1="560" y1="170" x2="248" y2="-1399"/><line class="rh main" x1="560" y1="170" x2="560" y2="-1430"/><line class="rh" x1="560" y1="170" x2="872" y2="-1399"/><line class="rh" x1="560" y1="170" x2="1172" y2="-1308"/><line class="rh" x1="560" y1="170" x2="1449" y2="-1160"/><line class="rh main" x1="560" y1="170" x2="1691" y2="-961"/><line class="rh" x1="560" y1="170" x2="1890" y2="-719"/><line class="rh" x1="560" y1="170" x2="2038" y2="-442"/><line class="rh" x1="560" y1="170" x2="2129" y2="-142"/><line class="rh main" x1="1020" y1="480" x2="2620" y2="480"/><line class="rh" x1="1020" y1="480" x2="2589" y2="792"/><line class="rh" x1="1020" y1="480" x2="2498" y2="1092"/><line class="rh" x1="1020" y1="480" x2="2350" y2="1369"/><line class="rh main" x1="1020" y1="480" x2="2151" y2="1611"/><line class="rh" x1="1020" y1="480" x2="1909" y2="1810"/><line class="rh" x1="1020" y1="480" x2="1632" y2="1958"/><line class="rh" x1="1020" y1="480" x2="1332" y2="2049"/><line class="rh main" x1="1020" y1="480" x2="1020" y2="2080"/><line class="rh" x1="1020" y1="480" x2="708" y2="2049"/><line class="rh" x1="1020" y1="480" x2="408" y2="1958"/><line class="rh" x1="1020" y1="480" x2="131" y2="1810"/><line class="rh main" x1="1020" y1="480" x2="-111" y2="1611"/><line class="rh" x1="1020" y1="480" x2="-310" y2="1369"/><line class="rh" x1="1020" y1="480" x2="-458" y2="1092"/><line class="rh" x1="1020" y1="480" x2="-549" y2="792"/><line class="rh main" x1="1020" y1="480" x2="-580" y2="480"/><line class="rh" x1="1020" y1="480" x2="-549" y2="168"/><line class="rh" x1="1020" y1="480" x2="-458" y2="-132"/><line class="rh" x1="1020" y1="480" x2="-310" y2="-409"/><line class="rh main" x1="1020" y1="480" x2="-111" y2="-651"/><line class="rh" x1="1020" y1="480" x2="131" y2="-850"/><line class="rh" x1="1020" y1="480" x2="408" y2="-998"/><line class="rh" x1="1020" y1="480" x2="708" y2="-1089"/><line class="rh main" x1="1020" y1="480" x2="1020" y2="-1120"/><line class="rh" x1="1020" y1="480" x2="1332" y2="-1089"/><line class="rh" x1="1020" y1="480" x2="1632" y2="-998"/><line class="rh" x1="1020" y1="480" x2="1909" y2="-850"/><line class="rh main" x1="1020" y1="480" x2="2151" y2="-651"/><line class="rh" x1="1020" y1="480" x2="2350" y2="-409"/><line class="rh" x1="1020" y1="480" x2="2498" y2="-132"/><line class="rh" x1="1020" y1="480" x2="2589" y2="168"/></g>
+<rect class="frame" x="20" y="20" width="1160" height="580"/>
+<rect class="frame" x="14" y="14" width="1172" height="592"/>
+<rect class="deg" x="20" y="14" width="40" height="6"/><rect class="deg" x="20" y="600" width="40" height="6"/><rect class="deg" x="100" y="14" width="40" height="6"/><rect class="deg" x="100" y="600" width="40" height="6"/><rect class="deg" x="180" y="14" width="40" height="6"/><rect class="deg" x="180" y="600" width="40" height="6"/><rect class="deg" x="260" y="14" width="40" height="6"/><rect class="deg" x="260" y="600" width="40" height="6"/><rect class="deg" x="340" y="14" width="40" height="6"/><rect class="deg" x="340" y="600" width="40" height="6"/><rect class="deg" x="420" y="14" width="40" height="6"/><rect class="deg" x="420" y="600" width="40" height="6"/><rect class="deg" x="500" y="14" width="40" height="6"/><rect class="deg" x="500" y="600" width="40" height="6"/><rect class="deg" x="580" y="14" width="40" height="6"/><rect class="deg" x="580" y="600" width="40" height="6"/><rect class="deg" x="660" y="14" width="40" height="6"/><rect class="deg" x="660" y="600" width="40" height="6"/><rect class="deg" x="740" y="14" width="40" height="6"/><rect class="deg" x="740" y="600" width="40" height="6"/><rect class="deg" x="820" y="14" width="40" height="6"/><rect class="deg" x="820" y="600" width="40" height="6"/><rect class="deg" x="900" y="14" width="40" height="6"/><rect class="deg" x="900" y="600" width="40" height="6"/><rect class="deg" x="980" y="14" width="40" height="6"/><rect class="deg" x="980" y="600" width="40" height="6"/><rect class="deg" x="1060" y="14" width="40" height="6"/><rect class="deg" x="1060" y="600" width="40" height="6"/><rect class="deg" x="1140" y="14" width="40" height="6"/><rect class="deg" x="1140" y="600" width="40" height="6"/><rect class="deg" x="14" y="20" width="6" height="40"/><rect class="deg" x="1180" y="20" width="6" height="40"/><rect class="deg" x="14" y="100" width="6" height="40"/><rect class="deg" x="1180" y="100" width="6" height="40"/><rect class="deg" x="14" y="180" width="6" height="40"/><rect class="deg" x="1180" y="180" width="6" height="40"/><rect class="deg" x="14" y="260" width="6" height="40"/><rect class="deg" x="1180" y="260" width="6" height="40"/><rect class="deg" x="14" y="340" width="6" height="40"/><rect class="deg" x="1180" y="340" width="6" height="40"/><rect class="deg" x="14" y="420" width="6" height="40"/><rect class="deg" x="1180" y="420" width="6" height="40"/><rect class="deg" x="14" y="500" width="6" height="40"/><rect class="deg" x="1180" y="500" width="6" height="40"/><rect class="deg" x="14" y="580" width="6" height="40"/><rect class="deg" x="1180" y="580" width="6" height="40"/>
+<polygon class="star" points="560.0,130.0 564.3,159.7 575.6,154.4 570.3,165.7 600.0,170.0 570.3,174.3 575.6,185.6 564.3,180.3 560.0,210.0 555.7,180.3 544.4,185.6 549.7,174.3 520.0,170.0 549.7,165.7 544.4,154.4 555.7,159.7"/><circle class="hub" cx="560" cy="170" r="4.8"/><text class="n" x="560" y="122" text-anchor="middle">N</text><polygon class="star" points="1020.0,446.0 1023.6,471.2 1033.2,466.8 1028.8,476.4 1054.0,480.0 1028.8,483.6 1033.2,493.2 1023.6,488.8 1020.0,514.0 1016.4,488.8 1006.8,493.2 1011.2,483.6 986.0,480.0 1011.2,476.4 1006.8,466.8 1016.4,471.2"/><circle class="hub" cx="1020" cy="480" r="4.1"/><text class="n" x="1020" y="438" text-anchor="middle">N</text>
+<path class="route" d="M120,430 C330,560 520,520 640,420 S900,170 1060,170"/>
+<circle class="port" cx="120" cy="430" r="7"/><text class="place" x="114" y="476" text-anchor="start">San Francisco</text><circle class="port" cx="1060" cy="170" r="7"/><text class="place" x="1046" y="150" text-anchor="end">Amsterdam</text><a class="stop" href="#making"><circle class="buoy" cx="430" cy="520" r="9"/><text class="lab" x="446" y="526">Things I'm making</text></a><a class="stop" href="#investments"><circle class="buoy" cx="640" cy="420" r="9"/><text class="lab" x="656" y="426">Investments</text></a><a class="stop" href="#twitter"><circle class="buoy" cx="830" cy="262" r="9"/><text class="lab" x="846" y="268">From Twitter</text></a>
+</svg>
+</header>
+
+<main>
+  <section id="making">
+    <h2>Things I'm making</h2>
+    <ul class="list">
+      <li><a href="/lab/voc/"><span class="t">The Company That Owned the Spice Trade<span class="note">An AI-produced history deep-dive on the Dutch East India Company. Chapter 1 is up.</span></span><span class="d">13 min</span></a></li>
+    </ul>
+  </section>
+
+  <section id="investments">
+    <h2>Investments</h2>
+    <ul class="logos">
+      <li><a href="https://www.figma.com" aria-label="Figma"><span class="logo" style="--src:url(/assets/logos/figma.svg);width:7rem;height:1.7rem"></span></a></li>
+      <li><a href="https://telegram.org" aria-label="Telegram"><span class="logo" style="--src:url(/assets/logos/telegram.svg);width:8.5rem;height:1.9rem"></span></a></li>
+      <li><a href="https://www.loom.com" aria-label="Loom"><span class="logo" style="--src:url(/assets/logos/loom.png);width:6.5rem;height:1.9rem"></span></a></li>
+      <li><a href="https://www.hims.com" aria-label="Hims &amp; Hers"><span class="logo" style="--src:url(/assets/logos/hims.png);width:5.5rem;height:1.8rem"></span></a></li>
+      <li><a href="https://shield.ai" aria-label="Shield AI"><span class="logo" style="--src:url(/assets/logos/shield-ai.png);width:7.5rem;height:1.7rem"></span></a></li>
+      <li><a href="https://poolside.ai" aria-label="Poolside"><span class="logo" style="--src:url(/assets/logos/poolside.png);width:8rem;height:1.5rem"></span></a></li>
+      <li><a href="https://warp.xyz" aria-label="Warp Sciences"><span class="logo" style="--src:url(/assets/logos/warp-sciences.png);width:7.5rem;height:1.7rem"></span></a></li>
+      <li><a href="https://www.flexe.com" aria-label="Flexe"><span class="logo" style="--src:url(/assets/logos/flexe.png);width:5.5rem;height:1.5rem"></span></a></li>
+    </ul>
+  </section>
+
+  <section id="twitter">
+    <h2>From Twitter</h2>
+    <ul class="list">
+      <li><a href="https://twitter.com/rsarver/status/2041148425366843500"><span class="t">How I built a chief of staff on OpenClaw that's better than any human I've hired</span><span class="d">Apr 2026</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/2133135858593133000"><span class="t">I wanted to hide a few cables. My AI and I ended up designing a custom desk.</span><span class="d">Dec 2026</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/1514669167131066371"><span class="t">Why hasn't Twitter's product improved much over the years?</span><span class="d">Apr 2022</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/1239992147278888960"><span class="t">Launching #SFHospitalMeals to feed ER and ICU staff</span><span class="d">Mar 2020</span></a></li>
+      <li><a href="https://twitter.com/rsarver/status/1246410860345487361"><span class="t">Is a day of Zoom meetings more tiring than a day in the office?</span><span class="d">Apr 2020</span></a></li>
+    </ul>
+  </section>
+
+  <section id="elsewhere">
+    <h2>Elsewhere</h2>
+    <p class="links"><a href="https://twitter.com/rsarver">Twitter</a><a href="https://github.com/rsarver">GitHub</a></p>
+  </section>
+
+  <footer>Ryan Sarver, Amsterdam</footer>
+</main>
+<script>
+(() => {
+  // Draw the route from San Francisco to Amsterdam once, as the page opens.
+  const r = document.querySelector('.chart .route');
+  const len = Math.ceil(r.getTotalLength());
+  r.style.setProperty('--len', len);
+  r.style.strokeDasharray = matchMedia('(prefers-reduced-motion: reduce)').matches ? '10 8' : len;
+  r.classList.add('draw');
+  r.addEventListener('animationend', () => { r.style.strokeDasharray = '10 8'; });
+})();
+</script>
+</body>
+</html>
