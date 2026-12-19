@@ -22,6 +22,9 @@ main { max-width: 44rem; margin: 0 auto; padding: clamp(3rem, 12vh, 8rem) clamp(
 .salute { font-size: 1.1rem; color: var(--soft); margin: 0 0 2rem; }
 .letter p { font-size: clamp(1.5rem, 3.4vw, 2.15rem); line-height: 1.42; font-weight: 400; margin: 0 0 1.3em; letter-spacing: -.005em; }
 .letter strong { font-weight: 600; }
+.projects { list-style: none; margin: -.4em 0 1.6em; padding: 0; font-size: clamp(1.5rem, 3.4vw, 2.15rem); line-height: 1.42; }
+.projects li { position: relative; padding-left: 1.1em; margin: 0 0 .35em; }
+.projects li::before { content: ""; position: absolute; left: .1em; top: .68em; width: .4em; height: 2px; background: var(--gold); }
 .sign { font-size: clamp(1.5rem, 3.4vw, 2.15rem); line-height: 1.3; margin: 2.5rem 0 0; }
 .sign span { display: block; color: var(--soft); font-size: 1.05rem; margin-top: .5rem; }
 .ps { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid rgba(241,239,230,.25); }
@@ -39,7 +42,11 @@ main { max-width: 44rem; margin: 0 auto; padding: clamp(3rem, 12vh, 8rem) clamp(
 <div class="letter">
 <p>I'm an investor and builder living in Amsterdam. I led the developer platform at Twitter, then spent years as a partner at Redpoint Ventures getting to work with some incredible founders. During the pandemic I co&#8209;founded <a href="https://www.nytimes.com/2020/04/16/neediest-cases/world-central-kitchen-jose-andres-coronavirus.html">Frontline Foods</a>, which paid local restaurants to feed hospital workers.</p>
 <p>I've been lucky to back <a href="https://www.hims.com">Hims &amp; Hers</a>, <a href="https://www.figma.com">Figma</a>, <a href="https://shield.ai">Shield AI</a>, <a href="https://poolside.ai">Poolside AI</a>, <a href="https://dulo.com">Dulo</a>, <a href="https://telegram.org">Telegram</a>, <a href="https://www.loom.com">Loom</a>, <a href="https://warp.xyz">Warp Sciences</a>, and <a href="https://www.flexe.com">Flexe</a>, and to be an LP in a number of great funds.</p>
-<p>I explore and build with AI. I'm passionate about AI being in the hands of the people who use it, and I wrote about why in <a href="https://twitter.com/rsarver/status/2104928906650304618">Personal AI Should Actually Be Personal</a>. The latest experiment is <a href="/stories/voc/">Paper Empires</a>, an AI-produced history of the Dutch East India Company, released a chapter a week. Chapter 1 of 13 is out. Before that, my AI and I <a href="/projects/desk/">designed a desk</a> that's now being built in Poland.</p>
+<p>I explore and build with AI. I'm passionate about AI being in the hands of the people who use it, and I wrote about why in <a href="https://twitter.com/rsarver/status/2104928906650304618">Personal AI Should Actually Be Personal</a>. Some things I've made with it:</p>
+<ul class="projects">
+<li><a href="/stories/voc/">Paper Empires</a>, an AI-produced history of the Dutch East India Company</li>
+<li><a href="/projects/desk/">A custom desk</a>, designed with my AI</li>
+</ul>
 <p>I mostly think out loud on <a href="https://twitter.com/rsarver">Twitter</a>, and the code lives on <a href="https://github.com/rsarver">GitHub</a>.</p>
 </div>
 <p class="sign">Ryan</p>
