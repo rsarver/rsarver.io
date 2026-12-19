@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Empires: The Dutch East India Company · Ryan Sarver</title>
+<meta name="claude:search" content="The show page for the Paper Empires audio episode about the Dutch East India Company (the VOC), 1602 to 1799. Play the whole episode, about 15 minutes long, or pick any of its thirteen chapters from a ledger-style list; every chapter has its own link. A podcast player page set in a large serif on deep green with gold accents and a player bar fixed at the bottom. The two hosts are AI voices, and the historians' books behind the script are listed.">
+<meta name="description" content="Paper Empires: the story of the Dutch East India Company in thirteen chapters, a new one every week. An AI-produced, two-host history deep-dive.">
+<link rel="canonical" href="https://rsarver.io/stories/voc/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Paper Empires: The Dutch East India Company" href="https://rsarver.io/stories/voc/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rsarver.io/stories/voc/">
+<meta property="og:title" content="Paper Empires: The Dutch East India Company">
+<meta property="og:description" content="Paper Empires: the story of the Dutch East India Company in thirteen chapters, a new one every week. An AI-produced, two-host history deep-dive.">
+<meta property="og:image" content="https://rsarver.io/stories/voc/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@rsarver">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  /* The Letter style of rsarver.io: type only, a large serif on deep green, gold for links and for the one
+     thing you press. Layout: one centred 44rem column. Chapters are ledger rows with a running "starts at"
+     column and a footed total; the player is a bar fixed to the bottom edge. One theme by choice. */
+  --green: #16352a;
+  --paper: #f1efe6;
+  --soft: #b9c4b8;
+  --gold: #e7b54a;
+  --rule: rgba(241, 239, 230, .25);
+  --wash: rgba(241, 239, 230, .07);
+  --deep: #0e271f;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--green); color: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--green); color: var(--paper); font-family: var(--serif); font-optical-sizing: auto; font-size: 1.25rem; line-height: 1.55; -webkit-font-smoothing: antialiased; padding-bottom: 11rem; }
+::selection { background: var(--gold); color: var(--green); }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+a:hover, a:focus-visible { color: var(--gold); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+main { max-width: 44rem; margin: 0 auto; padding: clamp(3rem, 10vh, 6rem) clamp(1.25rem, 5vw, 2rem) 2rem; display: flex; flex-direction: column; gap: clamp(3rem, 8vw, 4.5rem); }
+.back { align-self: flex-start; color: var(--soft); font-size: 1.05rem; margin-bottom: -1rem; }
+
+/* Head */
+.head { display: flex; flex-direction: column; gap: 1.1rem; }
+.show { display: block; margin-bottom: 1.1rem; font-weight: 400; font-style: italic; font-size: 1.35rem; line-height: 1.3; letter-spacing: 0; color: var(--soft); }
+h1 { margin: 0; font-weight: 600; font-size: clamp(2.5rem, 8vw, 4.1rem); line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
+.lede { margin: .5rem 0 0; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.42; }
+.hosts { margin: 0; color: var(--soft); font-size: 1.1rem; }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .8rem; }
+.primary { display: inline-flex; align-items: center; gap: .6rem; background: var(--gold); color: var(--green); border: 0; border-radius: 4px; padding: .75rem 1.4rem .75rem 1.05rem; font-weight: 600; font-size: 1.2rem; line-height: 1.25; text-align: left; }
+.primary svg { width: 1.4rem; height: 1.4rem; fill: currentColor; flex: none; }
+.primary:hover { background: #f0c463; }
+.quiet { background: none; border: 0; padding: .4rem 0; font-size: 1.1rem; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.quiet:hover { color: var(--gold); }
+.note { margin: 0; flex-basis: 100%; min-height: 1.55em; color: var(--soft); font-size: 1.05rem; }
+.apps { display: flex; align-items: flex-start; gap: 1.15rem; margin-top: .9rem; }
+.apps .cover { flex: none; width: 6.5rem; height: 6.5rem; border: 1px solid var(--rule); border-radius: 4px; }
+.apps p { margin: -.2rem 0 0; color: var(--soft); font-size: 1.05rem; max-width: 30rem; }
+.apps a { color: var(--paper); }
+.apps a:hover, .apps a:focus-visible { color: var(--gold); }
+.apps-note:not(:empty) { display: block; margin-top: .35rem; color: var(--paper); overflow-wrap: anywhere; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+h2 { margin: 0 0 .4rem; font-weight: 600; font-size: 1.75rem; line-height: 1.25; text-wrap: balance; }
+.sub { margin: 0 0 1.3rem; color: var(--soft); font-size: 1.1rem; }
+
+/* Ledger */
+.ledger { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--paper); }
+.cols, .row, .total { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr) 4.7rem 4.7rem; column-gap: 1rem; }
+.cols { font-size: .98rem; color: var(--soft); padding: 0 .5rem .35rem; }
+.cols span:nth-child(n+3) { text-align: right; }
+.chapter { border-bottom: 1px solid var(--rule); }
+.row { padding: 0 .5rem; text-decoration: none; position: relative; }
+a.row:hover, a.row:focus-visible { background: var(--wash); color: inherit; }
+.no, .t, .at, .len { padding-top: .95rem; }
+.no { grid-column: 1; grid-row: 1 / span 2; font-size: 1.5rem; line-height: 1.3; color: var(--soft); font-variant-numeric: lining-nums; }
+.no .ico { width: 1.45rem; height: 1.45rem; fill: var(--gold); display: none; margin-top: .3rem; }
+.t { grid-column: 2; grid-row: 1; font-weight: 600; font-size: 1.5rem; line-height: 1.3; text-wrap: balance; }
+a.row:hover .t { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.d { grid-column: 2; grid-row: 2; padding: .3rem 0 1.05rem; color: var(--soft); font-size: 1.08rem; line-height: 1.5; }
+.at, .len { grid-row: 1 / span 2; text-align: right; font-size: 1.08rem; font-variant-numeric: tabular-nums lining-nums; border-left: 1px solid var(--rule); padding-top: 1.32rem; padding-left: .6rem; }
+.at { grid-column: 3; color: var(--soft); }
+.len { grid-column: 4; }
+.lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chapter.is-current .row { background: rgba(241, 239, 230, .11); }
+.chapter.is-current .num { display: none; }
+.chapter.is-current .i-play { display: block; }
+.chapter.is-current.is-playing .i-play { display: none; }
+.chapter.is-current.is-playing .i-pause { display: block; }
+/* Chapters that are not out yet: the name only, quieter, nothing to press. */
+.upcoming .row { color: var(--soft); }
+.upcoming .no, .upcoming .t { font-size: 1.25rem; line-height: 1.35; padding-top: .62rem; padding-bottom: .62rem; }
+.upcoming .no { grid-row: 1; }
+.upcoming .t { font-weight: 400; }
+.when { grid-column: 3 / span 2; grid-row: 1; text-align: right; font-size: 1.08rem; padding-top: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.total { padding: 0 .5rem; margin: 0; font-size: 1.08rem; font-variant-numeric: tabular-nums lining-nums; }
+.total .lbl { grid-column: 2 / span 2; text-align: right; padding-top: .7rem; color: var(--soft); }
+.total .sum { grid-column: 4; text-align: right; font-weight: 600; padding: .7rem 0 .25rem; border-bottom: 4px double var(--paper); }
+.hint { margin: 1.4rem 0 0; color: var(--soft); font-size: 1.05rem; }
+
+/* Sources */
+.sources { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--paper); font-size: 1.1rem; }
+.sources li { padding: .7rem .5rem; border-bottom: 1px solid var(--rule); color: var(--soft); }
+.who { font-weight: 600; color: var(--paper); }
+cite { font-style: italic; color: var(--paper); }
+.made p { margin: 0; font-size: 1.15rem; }
+.made p + p { margin-top: .9rem; }
+
+/* Player */
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--deep); color: var(--paper); border-top: 1px solid var(--rule); padding: 0 clamp(1.25rem, 5vw, 2rem) .7rem; }
+.inner { max-width: calc(44rem - 2 * clamp(1.25rem, 5vw, 2rem)); margin: 0 auto; }
+.seekwrap { position: relative; height: 30px; }
+.segs { position: absolute; left: 0; right: 0; top: 12px; height: 6px; display: flex; }
+.seg { flex: 1 1 0; background: rgba(241, 239, 230, .22); border-left: 2px solid var(--deep); position: relative; overflow: hidden; }
+.seg:first-child { border-left: 0; }
+.seg .f { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--gold); }
+#seek { position: absolute; left: -9px; width: calc(100% + 18px); top: 0; height: 30px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+#seek::-webkit-slider-runnable-track { background: transparent; height: 30px; }
+#seek::-moz-range-track { background: transparent; height: 30px; }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: 6px; border-radius: 50%; background: var(--gold); border: 3px solid var(--deep); }
+#seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--deep); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1.5rem; }
+.now { min-width: 0; flex: 1 1 13rem; display: flex; flex-direction: column; }
+#now-title { font-weight: 600; font-size: 1.2rem; line-height: 1.3; overflow-wrap: anywhere; }
+#now-time { color: var(--soft); font-size: 1rem; font-variant-numeric: tabular-nums lining-nums; }
+.btns { display: flex; align-items: center; gap: .2rem; margin-left: -.6rem; }
+.btns button { background: none; border: 0; min-width: 44px; height: 44px; padding: 0 .5rem; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; font-variant-numeric: tabular-nums lining-nums; }
+.btns button[hidden] { display: none; }
+.btns button:hover { background: rgba(241, 239, 230, .12); }
+.btns svg { width: 24px; height: 24px; fill: currentColor; }
+.btns #play { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--green); margin: 0 .3rem; }
+.btns #play:hover { background: #f0c463; }
+.btns #play svg { width: 28px; height: 28px; }
+.i-pause-btn, .is-playing-ui .i-play-btn { display: none; }
+.is-playing-ui .i-pause-btn { display: block; }
+
+@media (max-width: 34rem) {
+  body { font-size: 1.15rem; }
+  .cols { display: none; }
+  .row { grid-template-columns: 1.9rem minmax(0, 1fr) auto; column-gap: .7rem; }
+  .no, .t { font-size: 1.35rem; }
+  .t { grid-column: 2 / span 2; }
+  .d { grid-column: 2 / span 2; padding-bottom: .2rem; font-size: 1.02rem; }
+  .at, .len { grid-row: 3; border-left: 0; padding-left: 0; padding-top: .15rem; padding-bottom: .95rem; text-align: left; font-size: 1rem; color: var(--soft); }
+  .at { grid-column: 2; }
+  .len { grid-column: 3; }
+  .lab { position: static; width: auto; height: auto; clip-path: none; }
+  .apps { gap: .9rem; }
+  .apps .cover { width: 5.25rem; height: 5.25rem; }
+  .upcoming .no, .upcoming .t { font-size: 1.2rem; }
+  .upcoming.is-next .no, .upcoming.is-next .t { padding-bottom: 0; }
+  .when { grid-column: 2 / span 2; grid-row: 2; text-align: left; font-size: 1rem; padding: .1rem 0 .62rem; }
+  .total { grid-template-columns: minmax(0, 1fr) auto; }
+  .total .lbl { grid-column: 1; }
+  .total .sum { grid-column: 2; }
+  .btns { margin-left: -.5rem; gap: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seg .f { transition: width .25s linear; }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">Ryan Sarver</a>
+  <header class="head">
+    <h1><span class="show">Paper Empires<span class="vh">:</span></span> The Dutch East India Company</h1>
+    <p class="lede">In 1602 a Dutch trading company let any resident of the republic buy a share. Trading those shares became the first stock market. The company went on to seize an empire in Asia, and in 1799 it died bankrupt.</p>
+    <p class="hosts">Told in thirteen chapters, a new one every week, by Nora Vance and Theo Lind. Both hosts are AI voices, and what they say rests on the work of <a href="#sources">real historians</a>.</p>
+    <div class="start">
+      <button class="primary" id="main-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play-btn" d="M7 4.5v15l13-7.5z"/><path class="i-pause-btn" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><span id="main-label">Play chapter 1</span></button>
+      <button class="quiet" id="restart" type="button" hidden>Start from the beginning</button>
+      <p class="note" id="note" role="status">Chapter 1 is 15 minutes long. The player keeps your place on this device.</p>
+    </div>
+    <div class="apps" id="apps">
+      <img class="cover" src="cover-small.jpg" width="104" height="104" alt="The Paper Empires cover">
+      <p>Rather listen in a podcast app?
+      <span data-os="ios" hidden>Follow the show in <a href="podcast://rsarver.io/stories/voc/feed.xml">Apple Podcasts</a>, <a href="overcast://x-callback-url/add?url=https%3A%2F%2Frsarver.io%2Fstories%2Fvoc%2Ffeed.xml">Overcast</a> or <a href="pktc://subscribe/rsarver.io/stories/voc/feed.xml">Pocket Casts</a>. For any other app, <a class="copy-feed" href="https://rsarver.io/stories/voc/feed.xml">copy the feed address</a>.</span>
+      <span data-os="mac" hidden>Follow the show in <a href="podcast://rsarver.io/stories/voc/feed.xml">Apple Podcasts</a>. For any other app, <a class="copy-feed" href="https://rsarver.io/stories/voc/feed.xml">copy the feed address</a>.</span>
+      <span data-os="other"><a class="copy-feed" href="https://rsarver.io/stories/voc/feed.xml">Copy the feed address</a> and add it there as a show by URL.</span>
+      New chapters arrive in the app by themselves.
+      <span class="apps-note" id="apps-note" role="status" data-feed="https://rsarver.io/stories/voc/feed.xml"></span></p>
+    </div>
+  </header>
+
+  <section aria-labelledby="chapters-h">
+    <h2 id="chapters-h">Chapters</h2>
+    <p class="sub">Chapter 1 is out. The other twelve follow, one a week.</p>
+    <div class="cols" aria-hidden="true"><span></span><span></span><span>Out</span><span>Length</span></div>
+    <ol class="ledger">
+      <li class="chapter" id="row-1" data-n="1" data-src="audio/ch01.mp3" data-dur="900.36" data-title="Fifteen Rivals">
+        <a class="row" href="#chapter-1">
+          <span class="no"><span class="num">1</span><svg class="ico i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="ico i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></span>
+          <span class="t">Fifteen Rivals</span>
+          <span class="d">1595. Four ships leave Holland for Java, and most of the 248 men aboard never come home. Six years later about fifteen rival companies are bidding against each other, and the Dutch state forces them into one.</span>
+          <span class="at"><span class="lab">Out </span>19 Dec</span>
+          <span class="len"><span class="lab">Length </span>15:00</span>
+        </a>
+      </li>
+      <li class="chapter upcoming is-next" id="row-2">
+        <div class="row">
+          <span class="no"><span class="num">2</span></span>
+          <span class="t">A Hundred and Fifty Guilders</span>
+          <span class="when">Next week</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-3">
+        <div class="row">
+          <span class="no"><span class="num">3</span></span>
+          <span class="t">The Short Seller</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-4">
+        <div class="row">
+          <span class="no"><span class="num">4</span></span>
+          <span class="t">The Bookkeeper</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-5">
+        <div class="row">
+          <span class="no"><span class="num">5</span></span>
+          <span class="t">The Price of Nutmeg</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-6">
+        <div class="row">
+          <span class="no"><span class="num">6</span></span>
+          <span class="t">The Wreck of the Batavia</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-7">
+        <div class="row">
+          <span class="no"><span class="num">7</span></span>
+          <span class="t">The Island</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-8">
+        <div class="row">
+          <span class="no"><span class="num">8</span></span>
+          <span class="t">Koxinga</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-9">
+        <div class="row">
+          <span class="no"><span class="num">9</span></span>
+          <span class="t">The Company Town</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-10">
+        <div class="row">
+          <span class="no"><span class="num">10</span></span>
+          <span class="t">Growth Without Profit</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-11">
+        <div class="row">
+          <span class="no"><span class="num">11</span></span>
+          <span class="t">October 1740</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-12">
+        <div class="row">
+          <span class="no"><span class="num">12</span></span>
+          <span class="t">Water to the Lips</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+      <li class="chapter upcoming" id="row-13">
+        <div class="row">
+          <span class="no"><span class="num">13</span></span>
+          <span class="t">What It Was Worth</span>
+          <span class="vh">Not out yet</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-h">
+    <h2 id="sources-h">The historians behind it</h2>
+    <p class="sub">Everything the hosts say comes from published scholarship and archive records. These are the works the script leans on most.</p>
+    <ul class="sources">
+      <li><span class="who">Lodewijk Petram</span>, <cite>The World’s First Stock Exchange</cite> (2014). The share market, the first shareholders and Isaac Le Maire.</li>
+      <li><span class="who">Oscar Gelderblom, Abe de Jong and Joost Jonker</span>, <cite>The Formative Years of the Modern Corporation</cite> (2013). How the company’s structure was improvised, one fix at a time.</li>
+      <li><span class="who">Femme Gaastra</span>, <cite>The Dutch East India Company: Expansion and Decline</cite> (2003). The standard history, and the company’s finances.</li>
+      <li><span class="who">Jan de Vries and Ad van der Woude</span>, <cite>The First Modern Economy</cite> (1997). Profits, dividends and the eighteenth century’s growth without profit.</li>
+      <li><span class="who">Martine van Ittersum</span>, <cite>Profit and Principle</cite> (2006). Grotius and the Santa Catarina. Peter Borschberg’s 2002 study of the capture sits beside it.</li>
+      <li><span class="who">Vincent Loth</span>, <cite>Pioneers and Perkeniers</cite> (1995). The Banda Islands before and after 1621.</li>
+      <li><span class="who">Mike Dash</span>, <cite>Batavia’s Graveyard</cite> (2002). The wreck, the mutiny and the trial records.</li>
+      <li><span class="who">Adam Clulow</span>, <cite>The Company and the Shogun</cite> (2014). The Dutch in Japan, with Engelbert Kaempfer’s own account of the court journey.</li>
+      <li><span class="who">Tonio Andrade</span>, <cite>Lost Colony</cite> (2011). Koxinga and the siege of Fort Zeelandia.</li>
+      <li><span class="who">M.C. Ricklefs</span>, <cite>A History of Modern Indonesia</cite>. Java, the court of Kartasura and Surapati.</li>
+      <li><span class="who">Markus Vink and Matthias van Rossum</span>. Their studies of slavery and the slave trade around the Indian Ocean.</li>
+      <li><span class="who">Jan Lucassen</span>, <cite>A Multinational and its Labor Force</cite> (2004). The sailors, soldiers and workers the company hired.</li>
+      <li><span class="who">J.Th. Vermeulen</span>, <cite>A Colonial Tragedy: The Chinese Massacre at Batavia, 1740</cite> (1938). With Leonard Blussé’s work on the Chinese of Batavia.</li>
+      <li><span class="who">Westfries Archief, Hoorn, and the Nationaal Archief, The Hague</span>. Pieter Harmensz’s share and the company’s own records.</li>
+    </ul>
+  </section>
+
+  <section class="made" aria-labelledby="made-h">
+    <h2 id="made-h">How it was made</h2>
+    <p>Paper Empires is an experiment in AI-made audio. The script was researched, written, edited and fact-checked with AI. Nora Vance and Theo Lind are invented characters with synthetic voices, and the music is AI-generated too. Where historians disagree or the records are thin, the hosts say so.</p>
+    <p>It is also unfinished on purpose. A new chapter comes out every week, and the show changes as I hear what works and what drags. Tell me what you think: I’m <a href="https://twitter.com/rsarver">@rsarver on Twitter</a>.</p>
+  </section>
+</main>
+
+<div class="player" id="player" role="region" aria-label="Player">
+  <div class="inner">
+    <div class="seekwrap">
+      <div class="segs" id="segs" aria-hidden="true"><span class="seg" style="flex-grow:900.4"><span class="f"></span></span></div>
+      <input type="range" id="seek" min="0" max="900" step="1" value="0" aria-label="Position in chapter 1">
+    </div>
+    <div class="controls">
+      <div class="now"><span id="now-title">1. Fifteen Rivals</span><span id="now-time">0:00 of 15:00</span></div>
+      <div class="btns">
+        <button type="button" id="prev" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM20 5v14L9 12z"/></svg></button>
+        <button type="button" id="back" aria-label="Back 15 seconds">&minus;15s</button>
+        <button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play-btn" d="M7.5 4.5v15l12.5-7.5z"/><path class="i-pause-btn" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+        <button type="button" id="fwd" aria-label="Forward 30 seconds">+30s</button>
+        <button type="button" id="next" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4 5v14l11-7z"/></svg></button>
+        <button type="button" id="rate" aria-label="Playback speed, now 1 times">1&times;</button>
+      </div>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "paper-empires-voc";
+  var RATES = [1, 1.25, 1.5, 2];
+  var START = "Play chapter 1", END = "That is everything out so far. Chapter 2 comes out next week.", COVER = "cover-small.jpg";
+  var rows = Array.prototype.slice.call(document.querySelectorAll("li.chapter[data-src]"));   // only the chapters that are out
+  var ch = rows.map(function (el) {
+    return { el: el, n: +el.dataset.n, src: el.dataset.src, dur: +el.dataset.dur, title: el.dataset.title };
+  });
+  var starts = [], total = 0;
+  ch.forEach(function (c) { starts.push(total); total += c.dur; });
+
+  var audio = document.getElementById("audio");
+  var $ = function (id) { return document.getElementById(id); };
+  var seek = $("seek"), fills = Array.prototype.slice.call(document.querySelectorAll("#segs .f"));
+  var cur = 0;          // index of the chapter that is cued or playing
+  var pending = 0;      // seconds to jump to once the chapter's audio has loaded
+  var loaded = -1;      // index of the chapter whose file is in the audio element
+  var whole = {};       // chapters held whole in memory (index -> blob URL), see inMemory()
+  var fetching = -1, checkTimer = 0;
+  var dragging = false, rate = 1, lastSave = 0, restNote = $("note").textContent;
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") + m : m) + ":" + (x < 10 ? "0" : "") + x;
+  }
+  function pos() { return (loaded === cur && audio.readyState > 0 && !pending) ? audio.currentTime : pending; }
+  function playing() { return loaded === cur && !audio.paused && !audio.ended; }
+  function note(text) { $("note").textContent = text; }
+  function setSrc(i) {
+    audio.src = whole[i] || ch[i].src;
+    audio.defaultPlaybackRate = rate; audio.playbackRate = rate;
+  }
+
+  // Put chapter i in the player at t seconds. Call with play=true only from a click.
+  function cue(i, t, play) {
+    i = Math.max(0, Math.min(ch.length - 1, i));
+    t = Math.max(0, Math.min(t || 0, ch[i].dur - 1));
+    cur = i;
+    if (loaded !== i) {
+      loaded = i; pending = t;
+      setSrc(i);
+    } else if (audio.readyState > 0) {
+      pending = 0;
+      jump(t);
+    } else {
+      pending = t;
+    }
+    if (play) start();
+    paint();
+    meta();
+  }
+  // Move within the loaded chapter. A host that doesn't serve byte ranges can't jump inside a streamed file,
+  // so if the jump doesn't take, the chapter is fetched whole and played from memory instead.
+  function jump(t) {
+    var i = loaded, ok = true;
+    try {
+      var s = audio.seekable;
+      ok = !!whole[i] || t < 1 || (s.length > 0 && s.end(s.length - 1) >= t - 1);
+      audio.currentTime = t;
+    } catch (e) { ok = false; }
+    clearTimeout(checkTimer);
+    if (!ok) { inMemory(i, t, !audio.paused); return; }
+    if (!whole[i] && t > 5) checkTimer = setTimeout(function () {
+      if (loaded === i && !whole[i] && audio.readyState > 0 && audio.currentTime < t - 4) inMemory(i, t, !audio.paused);
+    }, 1500);
+  }
+  function inMemory(i, t, play) {
+    if (fetching === i) return;
+    fetching = i;
+    note("Loading chapter " + ch[i].n + ".");
+    fetch(ch[i].src).then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.blob(); }).then(function (b) {
+      fetching = -1;
+      whole[i] = URL.createObjectURL(b);
+      if (loaded !== i && cur !== i) return;
+      loaded = i; pending = t;
+      setSrc(i);
+      note(restNote);
+      if (play) start(); else audio.load();
+      paint();
+    }).catch(function () {
+      fetching = -1;
+      if (loaded === i) { loaded = -1; pending = t; }
+      note("Chapter " + ch[i].n + " didn't load. Check your connection, then press play again.");
+      paint();
+    });
+  }
+  function start() {
+    if ($("note").textContent.indexOf("Loading") !== 0) note(restNote);
+    var p = audio.play();
+    if (p && p.catch) p.catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      if (err && err.name === "NotAllowedError") note("Press play to carry on with chapter " + ch[cur].n + ".");
+      paint();
+    });
+  }
+  function toggle() { if (playing()) audio.pause(); else start(); }
+
+  function paint() {
+    var t = pos(), g = starts[cur] + t, on = playing();
+    $("now-title").textContent = ch[cur].n + ". " + ch[cur].title;
+    if (!dragging) { $("now-time").textContent = fmt(g) + " of " + fmt(total); seek.value = Math.floor(g); }
+    seek.setAttribute("aria-valuetext", "Chapter " + ch[cur].n + ", " + fmt(t) + " of " + fmt(ch[cur].dur));
+    fills.forEach(function (f, i) { f.style.width = (i < cur ? 100 : i > cur ? 0 : Math.min(100, t / ch[cur].dur * 100)) + "%"; });
+    rows.forEach(function (r, i) {
+      r.classList.toggle("is-current", i === cur);
+      r.classList.toggle("is-playing", i === cur && on);
+      var a = r.querySelector("a");
+      if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    document.body.classList.toggle("is-playing-ui", on);
+    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+    var label = on ? "Pause"
+      : g < 1 ? START
+      : t < 1 ? "Play chapter " + ch[cur].n + ", " + ch[cur].title
+      : "Carry on with chapter " + ch[cur].n + " at " + fmt(t);
+    $("main-label").textContent = label;
+    $("restart").hidden = g < 1;
+  }
+  function meta() {
+    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: "Chapter " + ch[cur].n + ": " + ch[cur].title, artist: "Paper Empires", album: "The Dutch East India Company",
+        artwork: COVER ? [{ src: COVER, sizes: "384x384", type: "image/jpeg" }] : [] });
+    } catch (e) {}
+  }
+  function save() {
+    lastSave = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify({ c: ch[cur].n, t: Math.floor(pos()), r: rate })); } catch (e) {}
+  }
+  function nudge(d) {
+    var t = pos() + d;
+    if (t < 0 && cur > 0 && d < 0) { cue(cur - 1, ch[cur - 1].dur + t, playing()); return; }
+    if (t >= ch[cur].dur - 1 && cur < ch.length - 1) { cue(cur + 1, 0, playing()); return; }
+    cue(cur, t, false);
+  }
+  function setRate(r) {
+    rate = r; audio.defaultPlaybackRate = r; audio.playbackRate = r;
+    $("rate").textContent = r + "\u00d7";
+    $("rate").setAttribute("aria-label", "Playback speed, now " + r + " times");
+  }
+
+  audio.addEventListener("loadedmetadata", function () {
+    var t = pending; pending = 0;
+    if (t > 0) jump(Math.min(t, audio.duration - 1));
+    paint();
+  });
+  audio.addEventListener("timeupdate", function () { paint(); if (Date.now() - lastSave > 5000) save(); });
+  audio.addEventListener("play", paint);
+  audio.addEventListener("pause", function () { paint(); save(); });
+  audio.addEventListener("ended", function () {
+    if (cur < ch.length - 1) { cue(cur + 1, 0, true); save(); }
+    else { cue(0, 0, false); save(); note(END); }
+  });
+  audio.addEventListener("error", function () {
+    if (loaded !== cur || !audio.getAttribute("src")) return;
+    var i = cur, t = pos();
+    if (!whole[i]) { inMemory(i, t, true); return; }   // some browsers refuse a stream they can't jump around in
+    loaded = -1; pending = t;
+    note("Chapter " + ch[i].n + " didn't load. Check your connection, then press play again.");
+    paint();
+  });
+
+  function playButton() {
+    if (loaded !== cur) cue(cur, pending, true); else toggle();
+  }
+  $("main-play").addEventListener("click", playButton);
+  $("play").addEventListener("click", playButton);
+  $("restart").addEventListener("click", function () { var was = playing(); cue(0, 0, was); save(); });
+  $("prev").addEventListener("click", function () { var was = playing(); if (pos() > 5 || cur === 0) cue(cur, 0, was); else cue(cur - 1, 0, was); });
+  $("next").addEventListener("click", function () { if (cur < ch.length - 1) cue(cur + 1, 0, playing()); });
+  $("back").addEventListener("click", function () { nudge(-15); });
+  $("fwd").addEventListener("click", function () { nudge(30); });
+  $("rate").addEventListener("click", function () { setRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length]); save(); });
+
+  seek.addEventListener("input", function () {
+    dragging = true;
+    $("now-time").textContent = fmt(+seek.value) + " of " + fmt(total);
+  });
+  seek.addEventListener("change", function () {
+    var g = Math.min(+seek.value, total - 2), i = ch.length - 1;
+    while (i > 0 && starts[i] > g) i--;
+    var was = playing();
+    dragging = false;
+    cue(i, g - starts[i], was);
+    save();
+  });
+
+  rows.forEach(function (r, i) {
+    r.querySelector("a").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (i === cur && loaded === i) toggle(); else cue(i, 0, true);
+      var h = "#chapter-" + ch[i].n;
+      if (location.hash !== h) location.hash = h;
+    });
+  });
+  document.querySelector('a[href="#sources"]').addEventListener("click", function (e) {
+    e.preventDefault();
+    $("sources").scrollIntoView({ block: "start" });
+  });
+  if (ch.length < 2) { $("prev").hidden = true; $("next").hidden = true; }   // nothing to skip to yet
+
+  // The "follow in a podcast app" line: app links only where those apps exist, and a copy button everywhere.
+  var apps = $("apps");
+  if (apps) {
+    var ua = navigator.userAgent || "", touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    var os = /iPhone|iPad|iPod/.test(ua) || touchMac ? "ios" : /Macintosh/.test(ua) ? "mac" : "other";
+    Array.prototype.forEach.call(apps.querySelectorAll("[data-os]"), function (el) { el.hidden = el.getAttribute("data-os") !== os; });
+    var feedNote = $("apps-note"), feedUrl = feedNote.getAttribute("data-feed");
+    Array.prototype.forEach.call(apps.querySelectorAll(".copy-feed"), function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();   // the link goes to the feed itself; a click copies its address instead
+        var shown = function () { feedNote.textContent = "The feed address is " + feedUrl; };
+        if (!navigator.clipboard || !navigator.clipboard.writeText) { shown(); return; }
+        navigator.clipboard.writeText(feedUrl).then(function () { feedNote.textContent = "Feed address copied."; }, shown);
+      });
+    });
+  }
+
+  function hashChapter() {
+    var m = /^#chapter-(\d{1,2})$/.exec(location.hash || "");
+    var n = m ? +m[1] : 0;
+    return n >= 1 && n <= ch.length ? n - 1 : -1;
+  }
+  window.addEventListener("hashchange", function () {
+    var i = hashChapter();
+    if (i >= 0 && i !== cur) { cue(i, 0, false); rows[i].scrollIntoView({ block: "center" }); }
+  });
+
+  if ("mediaSession" in navigator) {
+    var ms = navigator.mediaSession, set = function (a, f) { try { ms.setActionHandler(a, f); } catch (e) {} };
+    set("play", start);
+    set("pause", function () { audio.pause(); });
+    set("previoustrack", function () { cue(Math.max(0, cur - 1), 0, true); });
+    set("nexttrack", function () { if (cur < ch.length - 1) cue(cur + 1, 0, true); });
+    set("seekbackward", function () { nudge(-15); });
+    set("seekforward", function () { nudge(30); });
+  }
+
+  // Start: a chapter link wins, then the place this device last stopped at, then chapter 1.
+  function boot(kept) {
+    var saved = kept && kept.c ? kept : null;
+    if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { saved = null; } }
+    if (saved && RATES.indexOf(saved.r) >= 0) setRate(saved.r);
+    var i = hashChapter(), si = saved ? saved.c - 1 : -1;
+    if (i >= 0) {
+      cue(i, si === i ? saved.t : 0, false);
+      rows[i].scrollIntoView({ block: "center" });
+    } else if (si >= 0 && si < ch.length) {
+      cue(si, saved.t, false);
+    } else {
+      cue(0, 0, false);
+    }
+  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function () { return { c: ch[cur].n, t: Math.floor(pos()), r: rate }; });
+  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data ? hot.data : {});
+})();
+</script>
+</body>
+</html>

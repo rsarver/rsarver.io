@@ -2,25 +2,26 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Paper Empires: The Dutch East India Company</title>
-    <link>https://rsarver.io/lab/voc/</link>
+    <link>https://rsarver.io/stories/voc/</link>
     <atom:link href="https://rsarver.io/lab/voc/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
-    <description>The story of the Dutch East India Company, 1602 to 1799, in thirteen chapters: the first share offering, the first stock market, an empire seized in Asia, and a bankruptcy. A new chapter every week. Paper Empires is an experiment in AI-made audio: the hosts, Nora Vance and Theo Lind, are AI voices, and what they say rests on the work of real historians, listed at https://rsarver.io/lab/voc/</description>
+    <description>The story of the Dutch East India Company, 1602 to 1799, in thirteen chapters: the first share offering, the first stock market, an empire seized in Asia, and a bankruptcy. A new chapter every week. Paper Empires is an experiment in AI-made audio: the hosts, Nora Vance and Theo Lind, are AI voices, and what they say rests on the work of real historians, listed at https://rsarver.io/stories/voc/</description>
     <itunes:author>Ryan Sarver</itunes:author>
-    <itunes:image href="https://rsarver.io/lab/voc/cover.jpg"/>
-    <image><url>https://rsarver.io/lab/voc/cover.jpg</url><title>Paper Empires: The Dutch East India Company</title><link>https://rsarver.io/lab/voc/</link></image>
+    <itunes:image href="https://rsarver.io/stories/voc/cover.jpg"/>
+    <image><url>https://rsarver.io/stories/voc/cover.jpg</url><title>Paper Empires: The Dutch East India Company</title><link>https://rsarver.io/stories/voc/</link></image>
     <itunes:category text="History"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <itunes:new-feed-url>https://rsarver.io/stories/voc/feed.xml</itunes:new-feed-url>
     <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0000</lastBuildDate>
     <item>
       <title>1. Fifteen Rivals</title>
       <itunes:title>Fifteen Rivals</itunes:title>
       <description>1595. Four ships leave Holland for Java, and most of the 248 men aboard never come home. Six years later about fifteen rival companies are bidding against each other, and the Dutch state forces them into one.</description>
-      <link>https://rsarver.io/lab/voc/#chapter-1</link>
+      <link>https://rsarver.io/stories/voc/#chapter-1</link>
       <guid isPermaLink="false">paper-empires-voc-chapter-01</guid>
       <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
-      <enclosure url="https://rsarver.io/lab/voc/audio/ch01.mp3" length="7209072" type="audio/mpeg"/>
+      <enclosure url="https://rsarver.io/stories/voc/audio/ch01.mp3" length="7209072" type="audio/mpeg"/>
       <itunes:duration>900</itunes:duration>
       <itunes:season>1</itunes:season>
       <itunes:episode>1</itunes:episode>
