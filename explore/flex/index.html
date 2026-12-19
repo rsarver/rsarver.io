@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Sarver</title>
+<meta name="description" content="Ryan Sarver, investor and operator in Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root { --ground: #e9e4ff; --ink: #1a1040; --soft: #5d5683; --hot: #ff4f1f; }
+* { box-sizing: border-box; }
+html { background: var(--ground); color: var(--ink); }
+body { margin: 0; font-family: "Roboto Flex", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: var(--ground); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; }
+main { padding: clamp(1.25rem, 3vw, 2.5rem); }
+h1 { margin: 0; font-size: clamp(4rem, 14vw, 15rem); line-height: .82; letter-spacing: -.02em; font-variation-settings: "wdth" 25, "wght" 900, "opsz" 144; white-space: nowrap; }
+h1 span { display: block; transition: font-variation-settings .9s cubic-bezier(.16,1,.3,1); }
+h1.open span { font-variation-settings: "wdth" 151, "wght" 900, "opsz" 144; }
+.bio { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: clamp(2rem, 6vh, 4rem) 0 0; max-width: 64rem; }
+.bio p { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.4; font-variation-settings: "wdth" 100, "wght" 420; }
+.bio p + p { color: var(--soft); }
+.stretch { list-style: none; margin: clamp(3rem, 10vh, 6rem) 0 0; padding: 0; border-top: 3px solid var(--ink); }
+.stretch > li > a, .stretch > li > .label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .6rem 0 .5rem; border-bottom: 3px solid var(--ink); }
+.word { font-size: clamp(2.4rem, 8vw, 7rem); line-height: .95; font-variation-settings: "wdth" 40, "wght" 800, "opsz" 144; transition: font-variation-settings .5s cubic-bezier(.16,1,.3,1), color .3s ease-out; }
+.stretch a:hover .word, .stretch a:focus-visible .word { font-variation-settings: "wdth" 151, "wght" 800, "opsz" 144; color: var(--hot); }
+.meta { font-size: 1rem; color: var(--soft); text-align: right; max-width: 22rem; font-variation-settings: "wdth" 100, "wght" 450; }
+.names { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; padding: 1rem 0 1.4rem; border-bottom: 3px solid var(--ink); }
+.names a { font-size: clamp(1.6rem, 3.6vw, 2.8rem); line-height: 1.1; font-variation-settings: "wdth" 70, "wght" 650, "opsz" 72; transition: font-variation-settings .4s cubic-bezier(.16,1,.3,1), color .3s ease-out; }
+.names a:hover, .names a:focus-visible { font-variation-settings: "wdth" 140, "wght" 650, "opsz" 72; color: var(--hot); }
+.tw { list-style: none; margin: 0; padding: .4rem 0 1rem; border-bottom: 3px solid var(--ink); }
+.tw a { display: flex; justify-content: space-between; gap: 2rem; padding: .55rem 0; font-size: 1.2rem; font-variation-settings: "wdth" 100, "wght" 500; }
+.tw .d { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tw a:hover .t { color: var(--hot); }
+footer { padding: 1.2rem 0 1rem; color: var(--soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+footer a { text-decoration: underline; text-underline-offset: .2em; margin-left: 1.5rem; color: var(--ink); }
+@media (max-width: 720px) { .bio { grid-template-columns: 1fr; gap: 1rem; } .stretch > li > a, .stretch > li > .label { flex-direction: column; gap: .2rem; } .meta { text-align: left; } .tw a { flex-direction: column; gap: .1rem; } }
+@media (prefers-reduced-motion: reduce) { h1 span, .word, .names a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1 id="name"><span>Ryan</span><span>Sarver</span></h1>
+<div class="bio"><p>Investor and operator in Amsterdam. I led the developer platform at Twitter, then spent years as a partner at Redpoint Ventures backing founders.</p><p>These days I invest in founders and build small things with AI to see what's possible.</p></div>
+<ul class="stretch">
+<li><a href="/lab/voc/"><span class="word">Making</span><span class="meta">The Company That Owned the Spice Trade: an AI-produced history of the VOC</span></a></li>
+<li id="investments"><span class="label"><span class="word" style="font-variation-settings:'wdth' 40,'wght' 800,'opsz' 144">Backing</span><span class="meta">Companies I've invested in</span></span>
+<div class="names"><a href="https://www.figma.com">Figma</a> <a href="https://telegram.org">Telegram</a> <a href="https://www.loom.com">Loom</a> <a href="https://www.hims.com">Hims &amp; Hers</a> <a href="https://shield.ai">Shield AI</a> <a href="https://poolside.ai">Poolside</a> <a href="https://warp.xyz">Warp Sciences</a> <a href="https://www.flexe.com">Flexe</a></div></li>
+<li id="twitter"><span class="label"><span class="word">Twitter</span><span class="meta">The posts people liked most</span></span>
+<ul class="tw">
+<li><a href="https://twitter.com/rsarver/status/2041148425366843500"><span class="t">How I built a chief of staff on OpenClaw that's better than any human I've hired</span><span class="d">Apr 2026</span></a></li>
+<li><a href="https://twitter.com/rsarver/status/2133135858593133000"><span class="t">I wanted to hide a few cables. My AI and I ended up designing a custom desk.</span><span class="d">Dec 2026</span></a></li>
+<li><a href="https://twitter.com/rsarver/status/1514669167131066371"><span class="t">Why hasn't Twitter's product improved much over the years?</span><span class="d">Apr 2022</span></a></li>
+<li><a href="https://twitter.com/rsarver/status/1239992147278888960"><span class="t">Launching #SFHospitalMeals to feed ER and ICU staff</span><span class="d">Mar 2020</span></a></li>
+<li><a href="https://twitter.com/rsarver/status/1246410860345487361"><span class="t">Is a day of Zoom meetings more tiring than a day in the office?</span><span class="d">Apr 2020</span></a></li>
+</ul></li>
+</ul>
+<footer><span>Ryan Sarver, Amsterdam</span><span><a href="https://twitter.com/rsarver">Twitter</a><a href="https://github.com/rsarver">GitHub</a></span></footer>
+</main>
+<script>
+// The name opens from condensed to wide once, as the page loads.
+requestAnimationFrame(() => setTimeout(() => document.getElementById('name').classList.add('open'), 250));
+</script>
+</body>
+</html>
