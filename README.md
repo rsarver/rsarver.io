@@ -3,7 +3,7 @@
 Ryan Sarver's personal site. Plain static HTML, served by GitHub Pages.
 
 - `index.html` is the home page (bio, projects, links).
-- `lab/<name>/` holds hosted experiments, one folder each.
+- `stories/<name>/` holds audio stories, one folder each.
 - `assets/` holds the shared stylesheet and favicon.
 - `CNAME` tells GitHub Pages to serve the site at rsarver.io.
 
