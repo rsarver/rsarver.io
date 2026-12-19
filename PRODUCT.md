@@ -21,7 +21,7 @@ A personal home on the web for Ryan Sarver (rsarver.io, a domain he owns). Succe
 
 ## Positioning
 
-Ryan's own record, which no other site can copy: he led the developer platform at Twitter, was a partner at Redpoint Ventures, now lives in Amsterdam, backs founders, and builds things with AI himself (an AI-produced VOC history series, a custom desk designed with his AI, a chief of staff built on OpenClaw).
+Ryan's own record, which no other site can copy: he led the developer platform at Twitter, was a partner at Redpoint Ventures, now lives in Amsterdam, backs founders, and explores and builds with AI (an AI-produced VOC history series, a custom desk designed with his AI, a chief of staff built on OpenClaw).
 
 ## Operating Context
 
