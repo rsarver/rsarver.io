@@ -1,0 +1,14 @@
+{
+  "elapsed_s": 18.000678,
+  "distance_m": 25.201,
+  "frames": 540,
+  "actual_fps": 29.999,
+  "median_ms": 33.335,
+  "p95_ms": 33.436,
+  "p99_ms": 33.496,
+  "worst_ms": 33.5218,
+  "above_50_ms": 0,
+  "above_100_ms": 0,
+  "output": "1920x1200",
+  "internal": "1344x840"
+}

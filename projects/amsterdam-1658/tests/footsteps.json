@@ -1,0 +1,16 @@
+[
+  {
+    "camera": "first",
+    "complete_steps": 143,
+    "matched_steps": 143,
+    "median_heel_delay_ms": 59.531,
+    "measured_knock_pairs": 2
+  },
+  {
+    "camera": "trailing",
+    "complete_steps": 143,
+    "matched_steps": 143,
+    "median_heel_delay_ms": 60.415,
+    "measured_knock_pairs": 2
+  }
+]
