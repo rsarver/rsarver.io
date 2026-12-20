@@ -3,67 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amsterdam, 1658 · Ryan Sarver</title>
-<meta name="description" content="A project to document Amsterdam in October 1658 and build a walkable 3D model of the city from maps, paintings and archival records.">
+<title>Amsterdam, 1658 · rsarver.io</title>
+<meta name="description" content="An open, walkable, historic reconstruction of Amsterdam in October 1658. Compare paintings and prints with the reconstructed Westerkerk, Rokin, Merchants’ Exchange and harbor.">
 <meta property="og:title" content="Amsterdam, 1658">
-<meta property="og:description" content="Reconstructing Amsterdam in October 1658, street by street. Follow the first walk across the Prinsengracht and explore the records behind it.">
+<meta property="og:description" content="See how a city took shape from Dutch paintings, maps and archival records. Explore the Westerkerk, the Rokin, the Exchange and the IJ.">
+<meta property="og:image:alt" content="The Westerkerk from the Keizersgracht, with the market hall and bridge in evening light.">
 <style>
-*{box-sizing:border-box}body,h1,p,figure,h2{margin:0}body{background:var(--water);color:var(--paper);font:1.32rem/1.53 var(--serif);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em}
-a:is(:hover,:focus-visible){color:var(--gold)}a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-.wrap{width:min(90%,77rem);margin-inline:auto}
-footer,.topline{display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
-
-footer a{text-decoration:none}
-h1{font-size:clamp(3.2rem,6.35vw,5.9rem);letter-spacing:-.04em;line-height:1;font-weight:400}i{font-weight:400;color:var(--gold)}
-.topline{padding:clamp(2rem,4vw,4rem) 0 2.4rem;align-items:end}
-.topline p{font-size:clamp(1.05rem,1.42vw,1.3rem);max-width:24em;line-height:1.42;color:var(--pale)}
-picture,img,video{display:block;width:100%;height:auto}img{background:#112e25}
-.cover{position:relative;display:block;color:white;text-decoration:none}
-.cover img{aspect-ratio:2.22;object-fit:cover;object-position:50% 54%}
-.enter{position:absolute;inset:auto auto clamp(1.2rem,4vw,3rem) clamp(1.2rem,4vw,3rem);display:flex;align-items:center;gap:1.8rem;background:var(--paper);color:var(--water);padding:.8rem 1.35rem;font-size:1.13rem;line-height:1.5}
-.enter b{font:1.28rem system-ui}.cover:hover .enter,.cover:focus-visible .enter{background:var(--gold)}
-figcaption,.meta,footer{font: .84rem/1.5 var(--sans);color:var(--pale)}
-figcaption{margin-top:.75rem}
-section{padding:clamp(3.5rem,7.1vw,6rem) 0;border-bottom:1px solid var(--hair)}
-section:last-child{border-bottom:0}
-.split{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:clamp(2rem,6.2vw,5.4rem)}
-h2{font-weight:400;font-size:clamp(2rem,4vw,3.8rem);line-height:1.06;letter-spacing:-.035em;margin:.4em 0 .45em}
-.meta{color:var(--gold);letter-spacing:.085em;text-transform:uppercase;font-size:.73rem}
-p+p{margin-top:1.1em}.copy{font-size:clamp(1.06rem,1.5vw,1.31rem);max-width:33em}
-.plan img{aspect-ratio:1.48;object-fit:cover}
-.strip{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.65rem}
-.strip h2{margin-bottom:0}.strip p{max-width:31em;font-size:1.04rem;color:var(--pale)}
-video{background:#102820;aspect-ratio:1.6}
-footer{padding:1.8rem 0 3rem;border-top:1px solid var(--hair)}
-@media(min-width:1051px){h1{white-space:nowrap}.topline p{max-width:min(35%,24em)}}
-@media(max-width:1050px){.topline,.strip{display:block}.topline p,.strip p{margin-top:1.25rem;max-width:35em}.split{grid-template-columns:1fr}.cover img{aspect-ratio:1.35}.topline{padding:2rem 0 1.55rem}.plan img{aspect-ratio:auto}}
-@media(max-width:520px){footer{gap:1rem;font-size:.9rem}.cover img{aspect-ratio:.96}.enter{font-size:1rem;padding:.65rem 1rem}h1{font-size:clamp(2.35rem,11.1vw,3.75rem)}.topline p{font-size:1.12rem}.split{gap:2rem}footer{font-size:.77rem}.strip{margin-bottom:1rem}}
-.cross{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:8/5;width:100%;user-select:none;touch-action:pan-y;--cut:38%;background:#102820}
-.cross img,.cross input{position:absolute;inset:0;width:100%;height:100%;margin:0}.cross img,.seam{pointer-events:none}
+body,h1,h2,p,figure{margin:0}
+body{--night:#0d211d;--gutter:clamp(22px,5.7vw,110px);background:var(--night);color:var(--paper);font:clamp(1.07rem,1.43vw,1.32rem)/1.52 var(--serif)}
+body .mast{background:var(--night)}
+img,video{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration:underline 1px var(--gold)}
+a:hover,button:hover,a:focus-visible,button:focus-visible{color:var(--gold)}
+button{cursor:pointer;background:none;color:inherit;font:inherit;border:0;padding:0}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2{font-weight:400;line-height:1.04;letter-spacing:-.043em}
+h1 i{color:var(--gold)}
+h2{font-size:clamp(2.15rem,3.8vw,4.4rem);margin-bottom:.43em}
+p{text-wrap:pretty}p+p{margin-top:.85em}
+.wrap{width:min(100% - var(--gutter)*2,79rem);margin-inline:auto}
+.scene{position:relative;isolation:isolate;background:#081411}
+.frame{position:relative;aspect-ratio:2.08;overflow:hidden}
+.frame>img,.cross,.cross img,.cross input{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover}
+#westerkerk{display:grid;grid-template-columns:58fr 42fr;align-items:center;background:linear-gradient(115deg,#182c27,#0c211d 74%)}
+.opening .frame{aspect-ratio:2560/2149}
+.opening .cross img{object-fit:contain}
+.opening .zoom{background:#0717139c;bottom:1rem;right:1rem}
+.title{padding:3vw 4.3vw}
+h1{font-size:clamp(3.1rem,6.1vw,8.5rem);line-height:.96;white-space:normal}
+h1 i{display:block}
+.title>p{font-size:clamp(1.05rem,1.44vw,1.65rem);max-width:31em;line-height:1.48;margin-top:1.35em}
+.firstFind{border-top:1px solid var(--hair);margin-top:clamp(1.2rem,2.4vw,3rem);padding-top:clamp(1.2rem,2.4vw,3rem)}
+.firstFind h2{font-size:clamp(1.9rem,2.5vw,3.8rem)}
+.firstFind p{color:#e3e7dd;font-size:clamp(1.025rem,1.25vw,1.46rem);max-width:34em;line-height:1.44}
+.firstFind figure{display:flex;align-items:center;gap:1.1rem;margin-top:1.25rem}
+.firstFind button{flex:0 0 23%}
+.firstFind figcaption{margin:0;max-width:26em}
+.firstFind figcaption a,.original figcaption a{color:var(--paper)}
+.firstFind img,.original img{transition:filter .25s}
+.firstFind button:hover img,.original button:hover img{filter:brightness(1.1)}
+.city .frame{aspect-ratio:1.7}
+.city .frame img{object-position:center 38%}
+#ij .frame img{object-position:center 14%}
+.city .story{grid-template-columns:1.43fr 1fr}
+#exchange .story{grid-template-columns:1fr 1.43fr}
+#exchange .original{order:-1;justify-self:center;max-width:22rem}
+.original button{display:block;position:relative;width:100%}
+.original svg{position:absolute;bottom:.6rem;right:.6rem;background:#061512bf;width:34px;height:34px;padding:7px;stroke:currentColor;fill:none;stroke-width:1.5}
+#canals{background:#132d26}
+#canals summary{display:flex;align-items:center;gap:1em;cursor:pointer;padding:1.6rem 0;font-size:clamp(1.55rem,2.3vw,2.7rem);line-height:1.18;letter-spacing:-.03em}
+#canals summary::-webkit-details-marker{display:none}
+#canals summary span{margin-left:auto;font:500 .9rem var(--sans);letter-spacing:normal;color:var(--pale)}
+#canals summary:after{content:"+";font:300 1.8rem var(--sans);color:var(--gold)}
+#canals[open] summary:after{content:"−"}
+#tower .frame{aspect-ratio:1.76}
+#tower .frame img{object-position:50% 35%}
+.actions{display:flex;align-items:center;gap:clamp(1.2rem,2.4vw,2.75rem);margin-top:1.4em;font:500 clamp(.93rem,1.07vw,1.16rem)/1.25 var(--sans)}
+.actions a{display:inline-flex;align-items:center;gap:.72em;min-height:44px;text-decoration:none}
+.actions svg{width:1.24em;height:1.24em;color:var(--gold)}
+.actions .play{width:2.6em;height:2.6em;fill:var(--gold)}
+.actions a:hover .play{fill:var(--paper)}
+.zoom{display:grid;place-items:center;position:absolute;right:var(--side);bottom:1.65rem;width:44px;height:44px;z-index:2;color:#fff;filter:drop-shadow(0 1px 5px #000)}
+.zoom svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
+.story{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,6.5vw,7.5rem);align-items:center;padding-block:clamp(3rem,5.8vw,6.25rem)}
+.story h2{text-wrap:balance}
+.story p{max-width:32em;color:#e3e7dd}
+.story p button{display:inline;text-decoration:underline 1px var(--gold);text-underline-offset:.2em}
+figcaption,footer,.switch{font:400 .875rem/1.45 var(--sans);color:var(--pale)}
+figcaption{margin-top:.7rem;text-wrap:pretty;font-size:.81rem}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(.5rem,1vw,1rem);font:500 .9rem/1.4 var(--sans)}
+.details a,.details button{display:block;text-align:left;text-decoration:none}
+.details svg{height:.94em;width:.94em;margin-left:.4em;stroke:var(--gold);stroke-width:1.8;fill:none;vertical-align:-.08em}
+.details figcaption{grid-column:1/-1;color:var(--quiet);margin-top:.6rem;overflow-wrap:anywhere}
+/* Keep the same point in the source centered at every screen size. */
+.crop{display:block;position:relative;overflow:hidden;aspect-ratio:1.15;margin-bottom:.65rem}
+.crop img{position:absolute;top:50%;left:50%;width:calc(100% / var(--portion));max-width:none;transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)))}
+#tower .crop{aspect-ratio:1}
+#bridge .story{grid-template-columns:1fr 1.15fr}
+#bridge figure{order:-1}
+#bridge .frame img{object-position:50% 29%}
+#paving .frame img{object-position:50% 68%}
+.switch{display:flex;gap:clamp(1.25rem,2.6vw,3rem);justify-content:center;align-items:center;background:#081411;color:#dfe3dd;padding:.25rem var(--side);font-weight:500}
+.switch button{position:relative;min-height:48px}
+.switch [aria-pressed=true]{color:var(--gold)}
+.switch [aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -.25rem;height:2px;background:currentColor}
+.variants{position:absolute;top:1rem;left:50%;transform:translateX(-50%);background:#071713eb;gap:1.45rem;padding:0 1.25rem}
+.variants [aria-pressed=true]:after{bottom:0}
+.cross{isolation:isolate;overflow:hidden;user-select:none;touch-action:pan-y;--cut:50%}
 .cross .wood{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-.cross input{opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}.cross input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}.cross input::-moz-range-thumb{width:1px;border:none}
-.cross:focus-within,.handle button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.seam{position:absolute;inset:0 auto 0 var(--cut);width:1px;background:var(--paper)}.seam span{display:grid;place-items:center;position:absolute;top:50%;transform:translate(-50%,-50%);width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--paper);background:#102820d9;font:1.55rem system-ui}
-.handle{display:flex;justify-content:center;gap:1.8rem;align-items:center;margin-top:.4rem}
-.handle button{padding:.52rem .1rem;font:1.1rem var(--serif);color:inherit;cursor:pointer;border:none;background:none;border-bottom:1px solid transparent}
-.handle [aria-pressed=true]{color:var(--gold);border-bottom-color:currentColor}
-@media(max-width:540px){.cross{width:100vw;margin-inline:-5vw}.handle{gap:1.15rem}.handle button{font-size:1rem}}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6.2vw,5.4rem);padding:clamp(2.5rem,5vw,4.5rem) 0}
-.about h2{margin-top:0;font-size:clamp(2rem,3.2vw,3rem)}
-.about p{text-wrap:pretty}
-@media(max-width:850px){.about{grid-template-columns:1fr;justify-items:center}}
-.guide{display:grid;grid-template-columns:1fr 1.18fr;column-gap:clamp(2rem,6.2vw,5.4rem);align-items:start}
-.guide h2{margin-top:0}.guide ol{grid-column:2;grid-row:1/4;list-style:none;padding:0;margin:0}
-.guide p{max-width:30em;font-size:clamp(1.06rem,1.5vw,1.31rem)}.guide li{border-top:1px solid var(--hair);padding:17px 0}
-.guide li:last-child{border-bottom:1px solid var(--hair)}
-.guide li a{text-decoration:none}.guide span,.more{font:400 15px/1.5 var(--sans);color:var(--pale);display:block;margin-top:3px}
-.guide .more{font-weight:500;color:var(--gold);margin-top:22px}
-.guide .more:hover{color:var(--cream)}
-#walk,#bridge,#reading,#paving{scroll-margin:0}
-.mast .introLink{font-size:21px}
-@media(max-width:850px){.guide{display:block}.guide ol{margin-top:24px}.guide li{font-size:18px}}
-@media(min-width:1051px) and (max-width:1320px){h1{font-size:5.95vw}}
+.cross input{opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
+.cross input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.cross input::-moz-range-thumb{width:1px;border:none}
+.cross:focus-within{outline:3px solid var(--gold);outline-offset:-4px}
+.seam{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:var(--paper);pointer-events:none}
+.seam svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;color:var(--paper)}
+video{background:#06100d;aspect-ratio:1.6}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;padding-block:clamp(3rem,6vw,7rem)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--hair);padding:1.65rem 0 2.4rem}
+footer a{text-decoration:none}footer a+a{margin-left:1.6em}
+dialog{background:#030806;color:white;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;padding:0;border:0}
+dialog::backdrop{background:#030806}
+dialog img{width:100%;height:100%;object-fit:contain}
+#projection[open]{display:grid;place-items:center}
+#projection figure{width:min(100%,(100dvh - 5rem)*1.6)}
+#projection figcaption{text-align:center;padding:0 1rem}
+dialog button{position:fixed;top:1rem;right:1rem;width:46px;height:46px;background:#081411d9;color:white;font:300 2rem/1 var(--sans)}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){
+  .story,#bridge .story{gap:5vw}
+  .title{padding:3.5vw}
+  .title>p{font-size:1.07rem}
+  .firstFind p{font-size:1rem}
+  .firstFind figcaption{font-size:.77rem}
+  .actions{gap:1rem;font-size:.86rem}
+}
+@media(min-width:801px) and (max-width:1150px){
+  #westerkerk{grid-template-columns:56fr 44fr}
+  .title{display:contents}
+  .opening{align-self:center}
+  .title h1,.title>p,.title .actions{grid-column:2;padding-inline:3.5vw}
+  .title h1{align-self:end}
+  .title>p{align-self:center;margin:0}
+  .title .actions{align-self:start;margin:0}
+  .opening{grid-row:1/4}
+  .firstFind{grid-column:1/3;display:grid;grid-template-columns:1.3fr 1fr;column-gap:5vw;margin:0;padding:4vw var(--gutter)}
+  .firstFind figure{grid-column:2;grid-row:1/4;display:block;margin:0;align-self:center}
+  .firstFind button{width:63%;margin-bottom:.55rem}
+}
+@media(max-width:800px){
+  .story,#bridge .story,.city .story,#exchange .story,.about{grid-template-columns:1fr;gap:1.65rem}
+  .details{width:100%;max-width:36rem}
+  #bridge figure{order:0}
+  .story p{max-width:none}
+  figcaption{font-size:.77rem}
+  .frame{aspect-ratio:1.44}
+  #westerkerk{display:block}
+  .title{padding:2.5rem var(--gutter) 3rem}
+  h1{font-size:10.85vw}
+  h1 i{display:inline}
+  .title>p{max-width:36em;font-size:clamp(1.08rem,2.64vw,1.26rem);margin-top:1em}
+  .firstFind{margin-top:1.8rem;padding-top:1.8rem}
+  .firstFind p{font-size:1.07rem}
+  .firstFind button{flex-basis:32%}
+  .city .frame{aspect-ratio:1.38}
+  #tower .frame{aspect-ratio:1.22}
+  #tower .frame img{object-position:84% center}
+  .original,#exchange .original{order:0;justify-self:start;display:flex;align-items:end;gap:1rem;max-width:none}
+  .original button{flex:0 0 53%}
+  #canals summary{gap:.65rem}
+  #canals summary span{font-size:.8rem}
+  .zoom{right:1rem;bottom:1rem;background:#06151280}
+  .actions{margin-top:1.15rem}
+  .about{gap:0}
+}
+@media(max-width:540px){
+  .frame,.city .frame{aspect-ratio:1.02}
+  .title{padding-top:2rem}
+  #ij .frame{aspect-ratio:1.16}
+  #canals summary span{display:none}
+  #canals summary:after{margin-left:auto}
+  .original,#exchange .original{display:block}
+  #exchange .original button{width:75%}
+  .original figcaption{max-width:31em}
+  #bridge .frame img{object-position:56% center}
+  .switch{gap:1.35em;font-size:.79rem}
+  .switch button{min-height:44px}
+  .story{padding-block:2.6rem}
+  h2{font-size:clamp(2rem,8vw,2.6rem)}
+  .details{font-size:.82rem}
+  footer{font-size:.79rem}
+}
+@media(max-width:365px){
+  .switch{gap:.95em;font-size:.74rem}
+  .details{font-size:.75rem}
+  .actions{gap:.9rem;font-size:.81rem}
+  .actions a{gap:.45em;white-space:nowrap}
+  .actions .play{width:2.25em;height:2.25em}
+  footer a+a{margin-left:.8em}
+}
 </style>
 <!--PROJECTHEAD--><meta name="theme-color" content="#16352a"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="canonical" href="https://rsarver.io/projects/amsterdam-1658/"><meta property="og:image" content="https://rsarver.io/projects/amsterdam-1658/media/cover.jpg"><style>
 /* One set of colours, fonts and navigation for the reference desk. */
@@ -114,88 +232,279 @@ input,select{caret-color:var(--deep)}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style><!--ENDPROJECTHEAD--></head>
 <body>
-<!--MAST--><header class="mast"><a class="skip" href="#content">Skip to content</a><a class="introLink" href="../../index.html" aria-label="Ryan Sarver at rsarver.io"><svg viewBox="0 0 14 42" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12M2 16l10 10M12 16L2 26M2 30l10 10M12 30L2 40" fill="none" stroke="currentColor" stroke-width="2.7"/></svg><span>Ryan Sarver</span></a><nav aria-label="Project"><a data-page="overview" href="index.html" aria-current="page">Overview</a><a data-page="map" href="Map.html">Map</a><a data-page="gallery" href="Atlas.html">Gallery</a><a data-page="notebook" href="Notebook.html">Notebook</a><a data-page="walk" href="#walk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Walk</a></nav></header><!--ENDMAST-->
-<div class="wrap">
+<!--MAST--><header class="mast"><a class="skip" href="#content">Skip to content</a><a class="introLink" href="../../index.html" aria-label="rsarver.io"><svg viewBox="0 0 14 42" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12M2 16l10 10M12 16L2 26M2 30l10 10M12 30L2 40" fill="none" stroke="currentColor" stroke-width="2.7"/></svg><span>rsarver.io</span></a><nav aria-label="Project"><a data-page="overview" href="index.html" aria-current="page">Overview</a><a data-page="map" href="Map.html">Map</a><a data-page="gallery" href="Atlas.html">Gallery</a><a data-page="notebook" href="Notebook.html">Notebook</a></nav></header><!--ENDMAST-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol></svg>
 <main id="content" tabindex="-1">
-<div class="topline"><h1>Amsterdam, <i>1658</i></h1>
-<p>An open, walkable, historic reconstruction of the city in October 1658, built street by street from maps, paintings and archival records.</p></div>
+<section id="westerkerk" aria-labelledby="name">
+<div class="opening scene">
+<div class="frame">
+<img src="media/9555e18066c9c8d59b15.webp" width="2560" height="2149" fetchpriority="high" alt="The Westerkerk rises behind the market hall and the arched bridge across the Keizersgracht in low evening sun.">
+<div class="cross" id="canvas" hidden>
+<img class="wood" src="media/d1907f9edb004d9d66cb.webp" alt="Jan van der Heyden’s view across the Keizersgracht, with the Westerkerk behind the market hall.">
+<div class="seam" aria-hidden="true"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="#0d211de6" stroke="currentColor"/><path d="M20 19l-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<input type="range" min="0" max="100" step="1" value="50" aria-label="Amount of the painting shown over the reconstruction" aria-describedby="canvasNote">
+</div>
+<button class="zoom" aria-label="Enlarge the Westerkerk"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+</div>
+<div class="switch" role="group" aria-label="Westerkerk comparison">
+<button data-paint="0" aria-pressed="true">Pre-rendered</button>
+<button data-paint="50" aria-pressed="false">Compare</button>
+<button data-paint="100" aria-pressed="false">Painting</button>
+</div>
+</div>
+<div class="title">
+<h1 id="name">Amsterdam, <i>1658</i></h1>
+<p>An open, walkable, historic reconstruction of Amsterdam in October 1658. Paintings, maps and city records guide the work, from the clock above the Exchange to the rigging on the IJ.</p>
+<div class="actions">
+<a class="explore" href="Map.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Explore the map</a>
+<a href="media/evening.mp4" id="play" aria-haspopup="dialog" aria-label="Play the five-second pre-rendered scene with canal sounds"><svg class="play" aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor"/><path d="M18 14l12 8-12 8z"/></svg>Canal film</a>
+</div>
+<div class="firstFind">
+<h2>Beside the Westerkerk</h2>
+<p id="canvasNote">Look just above the bridge in Jan van der Heyden’s painting. The stairs lead to the <a href="Notebook.html#claim/CY13">civic guard’s meeting room</a>. Butchers sold meat on the floor below.</p>
+<p>Van der Heyden painted this view about a decade after 1658. Slide between the painting and the model to see how the two entrances fit under the same roof.</p>
 <figure>
-<a class="cover" href="Map.html" aria-label="Explore the interactive map of Amsterdam"><img src="media/cover.jpg" fetchpriority="high" alt="Long shadows on Nieuwe Leliestraat, looking toward the sunlit Prinsengracht."><span class="enter">Explore the map <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10H17M11 4L17 10L11 16"/></svg></span></a>
-<figcaption>Looking east from Nieuwe Leliestraat toward Leliesluis. <a href="#walk">Watch the crossing</a> or <a href="Map.html">follow it on the map</a>.</figcaption>
+<button id="seePainting" aria-label="Compare the painting with the pre-rendered scene"><img src="media/d1907f9edb004d9d66cb.webp" width="954" height="800" alt="View of the Westerkerk, Amsterdam"></button>
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Heyden_Keizersgracht_Westkerk_1667-70.jpg">View of the Westerkerk, Amsterdam</a><br>Jan van der Heyden, c. 1667–70 · Rose-Marie and Eijk van Otterloo Collection · Courtesy Museum of Fine Arts, Boston</figcaption>
 </figure>
-<section class="about" aria-label="About the project">
-<div class="copy">
-<h2>At street level</h2>
-<p>The aim is to document Amsterdam as accurately as the surviving evidence allows. An <a href="Atlas.html#P4">early survey</a> marks out the plots beside the lock. A <a href="Notebook.html#reading/1/JOR.LEL">lease from 1658</a> names the tenant of the corner house. The notebook records what’s known and what’s still uncertain.</p>
-<p>The first walk begins in the Jordaan just after rain. The game uses Unreal Engine on a Mac to render the city as realistically as possible, down to the patches of sky reflected in the wet street.</p>
 </div>
-<div class="copy">
-<h2>An open project</h2>
-<p>The research, 3D model and code will be available in an open-source repository. Anyone will be able to contribute to a single, shared reconstruction of Amsterdam in October 1658.</p>
-<p>One person might find a drawing of the bridge at Leliesluis. Another could use it to refine the curve of an arch. Years later, a programmer could improve how the arch’s reflection ripples in a boat’s wake.</p>
 </div>
 </section>
-<section class="split" id="bridge">
-<div class="copy">
-<h2>Three arches at Leliesluis</h2>
-<p>Lucas Jansz. Sinck drew the bridge on wooden supports around 1618. That drawing was the basis for the first version in the game.</p>
-<p>Forty years later, the crossing had probably changed. A <a href="https://objects.library.uu.nl/reader/20.500.14918-41056?page=425">history of Amsterdam published in 1665</a> describes a stone bridge with three arches that collapsed on May 14, 1659. Its replacement had five.</p>
-<p>A passage <a href="https://objects.library.uu.nl/reader/20.500.14918-41056?page=413">twelve pages earlier</a> says the bridge was already a few years old when it fell. That makes <a href="Notebook.html#reading/0/JOR.LEL">three arches</a> the likeliest fit for October 1658, seven months before the collapse.</p>
+<section id="rokin" class="city" aria-labelledby="rokinTitle">
+<div class="scene">
+<div class="frame">
+<img src="media/a18bce77d15b4febfad9.webp" width="2560" height="1600" loading="lazy" alt="Evening sun catches the Exchange tower beyond the arched bridge at the head of the Rokin.">
+<button class="zoom" aria-label="Enlarge the pre-rendered view of the Rokin"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
 </div>
-<figure class="plan"><a href="Atlas.html#P4d"><img loading="lazy" src="media/484382a377c9e111cf4b.webp" alt="Detail of Sinck’s survey showing the crossing and the lock."></a><figcaption>Lucas Jansz. Sinck · Stadsarchief Amsterdam, MMSAA01_00692000063 (detail) · Auteursrechtvrij · <a href="Atlas.html#P4d">Take a closer look</a></figcaption></figure>
-</section>
-<section class="pair" aria-label="Compare the two bridges">
-<div class="strip"><div><h2>Timber and stone</h2></div>
-<p id="guide">Drag the line to compare both versions from the same spot on the quay. The small wooden bridge over the lock stays in place.</p></div>
-<figure><div class="cross" id="pair">
-<img loading="lazy" decoding="async" src="media/2baeff575a16f55d9af8.webp" alt="Three low brick arches span the Prinsengracht in warm light.">
-<img loading="lazy" decoding="async" class="wood" src="media/a95e020ebfdc669fe5ab.webp" alt="The same view with an earlier bridge supported on timber piles.">
-<div class="seam" aria-hidden="true"><span><svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3L2 9l6 6M17 3l6 6-6 6"/></svg></span></div>
-<input type="range" min="0" max="100" step="1" value="38" aria-label="Portion of the timber bridge visible" aria-describedby="guide" id="cut">
 </div>
-<figcaption class="handle"><button data-cut="100">Timber</button><button data-cut="50">Compare</button><button data-cut="0">Masonry</button></figcaption></figure>
-</section>
-<section id="walk">
-<div class="strip"><div><h2>Across the Prinsengracht</h2></div>
-<p>The route crosses the three stone arches, then the short deck over the lock. Listen for the change in footsteps where the stone gives way to wood.</p></div>
-<figure><video controls playsinline preload="none" poster="media/9597f9f7d6e24a75da38.webp" aria-label="A continuous walk across the Prinsengracht with environmental sound" src="media/walk.mp4"></video>
-<figcaption>One continuous walk in the game · 85 seconds · 109 meters · <a href="Map.html#place/SITE.KEEPER">Keeper’s house on the map</a></figcaption></figure>
-</section>
-<section class="split" id="paving">
-<div class="copy">
-<h2>Paving along the canal</h2>
-<p>Along the bottom of <a href="Atlas.html#PV1">Jan van der Heyden’s view of the Westerkerk</a>, a single row of stones separates the rough cartway from the smaller bricks around the trees and posts.</p>
-<p>The same change in scale appears a century later in <a href="Atlas.html#PV5">Hendrik Keun’s view of the Leliegracht</a>. The game follows that pattern along the quay. The exact paving on <a href="Map.html#place/LANE.NL">Nieuwe Leliestraat</a> in 1658 is still unknown.</p>
+<div class="story wrap">
+<div>
+<h2 id="rokinTitle">The Exchange from the Rokin</h2>
+<p>In Reinier Nooms’s print, the masts of moored boats almost hide the entrance to Hendrick de Keyser’s Exchange. Two details give it away. The clock tower rises above the roofs and a broad arch opens onto the river.</p>
+<p>On <a href="Atlas.html#P1">Blaeu’s map</a>, the Exchange is number 56, just beyond the Dam. The model brings tower and arch into view from the quay. A boatman poles across the dark opening while the last light catches the brickwork above the roofs.</p>
 </div>
-<figure><a href="Atlas.html#R32"><img loading="lazy" src="media/f324f27601e00113778d.webp" alt="Rows of wet paving stones lead north from the landing, flanked by narrower bricks."></a><figcaption>West bank of the Prinsengracht · <a href="Atlas.html#R32">Paving detail</a></figcaption></figure>
+<figure class="original">
+<button aria-label="Enlarge The Rokin with the Exchange" aria-haspopup="dialog"><img src="media/5549f32bf2907f3e70e0.webp" width="1581" height="894" loading="lazy" alt="Masts and furled sails frame the tower and the broad middle arch in a print of the Rokin."><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:R._Nooms_Het_Rokin_met_de_Beurs_circa_1652-1654.jpg">The Rokin with the Exchange</a><br>Reinier Nooms, 1652–54 · Rijksmuseum, Amsterdam, RP-P-OB-6686</figcaption>
+</figure>
+</div>
 </section>
-<section class="guide" id="reading">
-<h2>The corner house</h2>
-<p>An April 1658 lease names Albertus Ruijtier as the tenant. It gives no occupation. The fruit stand outside his door is fictional.</p>
-<p>A deed from 1655 puts a sugar refinery nearby. The third building south of the lock is the most likely spot.</p>
-<ol>
-<li><a href="Notebook.html#reading/1/JOR.LEL">Who rented the corner house?</a><span>Lease, April 1658</span></li>
-<li><a href="Notebook.html#reading/5/JOR.LEL">Where was the sugar refinery?</a><span>Deeds, 1655 and 1672</span></li>
-<li><a href="Notebook.html#reading/3/JOR.LEL">Where did people cross the lock?</a><span>Early sale plans</span></li>
-</ol>
-<a class="more" href="Notebook.html#JOR.LEL/records">Search the notebook</a>
+<section id="exchange" class="city" aria-labelledby="courtTitle">
+<div class="scene">
+<div class="frame">
+<img src="media/d3253dbe67060de4a617.webp" width="2560" height="1600" loading="lazy" alt="Two rows of stone arches lead toward the clock tower across the open courtyard of the Exchange.">
+<button class="zoom" aria-label="Enlarge the pre-rendered view of the Exchange courtyard"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+</div>
+</div>
+<div class="story wrap">
+<div>
+<h2 id="courtTitle">One hour to trade</h2>
+<p>Emanuel de Witte painted the Exchange in 1653. Beyond the merchants in the foreground, a row of arches frames the courtyard. Slender iron ties cross the pale vaults overhead.</p>
+<p>A <a href="https://id.archief.amsterdam/resources/iiif/3/c62662e4-72f5-43b3-b91e-1b143f0b6b18/full/1120,/0/default.jpg">city order from 1655</a> set trading hours from 11:30 to 12:30. The bell rang for the first and last fifteen minutes. The model shows the same court at four, long after the crowd has gone.</p>
+</div>
+<figure class="original">
+<button aria-label="Enlarge Courtyard of the Exchange in Amsterdam" aria-haspopup="dialog"><img src="media/6964a7af53d404850d2e.webp" width="1000" height="1051" loading="lazy" alt="Merchants gather beneath an arch in De Witte’s painting. The tower stands across the courtyard."><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Emanuel_de_Witte_-_De_binnenplaats_van_de_beurs_te_Amsterdam.jpg">Courtyard of the Exchange in Amsterdam</a><br>Emanuel de Witte, 1653 · Museum Boijmans Van Beuningen, Rotterdam · On loan from Stichting Willem van der Vorm</figcaption>
+</figure>
+</div>
+</section>
+<section id="ij" class="city" aria-labelledby="harborTitle">
+<div class="scene">
+<div class="frame">
+<img src="media/95040a6e4754eb7f5e0e.webp" width="2560" height="1600" loading="lazy" alt="A small cargo boat alongside a three-masted merchant ship on the IJ, with light between the shrouds.">
+<button class="zoom" aria-label="Enlarge the pre-rendered view of the IJ"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+</div>
+</div>
+<div class="story wrap">
+<div>
+<h2 id="harborTitle">A cargo ship on the IJ</h2>
+<p>From the city, a ship on the IJ is mostly masts and rope. Come alongside and the hull comes into view. This Dutch cargo ship, a <i>fluit</i>, has a high stern and a roomy hold beneath a narrow deck.</p>
+<p>Nooms etched one under sail. The model gathers the canvas and brings a smaller boat alongside. A <a href="https://id.archief.amsterdam/resources/records/d9af39ff-8c8f-c782-2bd0-d95d1c1f52e2">February 1658 deposition</a> describes unloading 25 casks of wine near the harbor piles. The crew and cargo here are imagined.</p>
+</div>
+<figure class="original">
+<button aria-label="Enlarge A fluit on inland waters" aria-haspopup="dialog"><img src="media/71c5a3862f7798dcab7e.webp" width="1250" height="860" loading="lazy" alt="A fluit seen broadside under sail, with a high stern and a long sloping yard."><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<figcaption><a href="https://id.rijksmuseum.nl/200128880">A fluit on inland waters</a><br>Reinier Nooms, 1650–64 · Rijksmuseum, Amsterdam, RP-P-1881-A-4744</figcaption>
+</figure>
+</div>
+</section>
+<details id="canals">
+<summary class="wrap">Along the Prinsengracht<span>Three more views</span></summary>
+<section id="tower" aria-labelledby="crownTitle">
+<div class="scene">
+<div class="frame">
+<img src="media/0ce9136a4e8557591f1d.webp" width="2560" height="1600" loading="lazy" alt="The Westertoren beyond the arches of Leliesluis and a boat under the quay.">
+<button class="zoom" aria-label="Enlarge the evening view of the Westertoren"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+</div>
+</div>
+<div class="story wrap">
+<div>
+<h2 id="crownTitle">A blue crown above the canal</h2>
+<p>On <a href="Atlas.html#P1d">Joan Blaeu’s map</a>, the Westerkerk is number 33. A print from 1663–64 shows the tower in such detail that you can count Amsterdam’s three crosses below the clock and spot the rooster above the crown.</p>
+<p>The <a href="Notebook.html#claim/SX2">city archives</a> point to a blue crown. The exact shade in 1658 is unknown. In the model, raised metal bands curve over the blue. From across the Prinsengracht, each catches a thin line of evening light.</p>
+</div>
+<figure class="details">
+<a href="Atlas.html#S1"><span class="crop" style="--portion:.216;--x:62.3%;--y:22.5%"><img src="media/0d82b2e0d8f46492e4c9.webp" width="2934" height="2250" alt="The weathercock, crown, clock and city arms in a print of the Westertoren." loading="lazy"></span>Print, 1663–64<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+<button aria-label="Enlarge the pre-rendered crown of the Westertoren" aria-haspopup="dialog"><span class="crop" style="--portion:.93;--x:50%;--y:50%"><img src="media/62d64f33579ea5235b21.webp" loading="lazy" alt="Gilded ribs stand out against the blue crown in the evening haze."></span>Pre-rendered<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<figcaption>Possibly Jacob van Meurs · Rijksmuseum, Amsterdam, RP-P-AO-23-42-2 · Public domain</figcaption>
+</figure>
+</div>
+</section>
+<section id="bridge" aria-labelledby="arches">
+<div class="scene">
+<div class="frame">
+<img src="media/f1a42f3f812710821e80.webp" alt="Low sun lights the brickwork of the bridge, with the lock keeper’s house at the far end." loading="lazy">
+<div class="cross" id="pair" hidden>
+<img loading="lazy" src="media/2baeff575a16f55d9af8.webp" alt="Unreal Engine view of the three masonry arches over the Prinsengracht.">
+<img loading="lazy" class="wood" src="media/a95e020ebfdc669fe5ab.webp" alt="The earlier game model, with the road carried on timber piles.">
+<div class="seam" aria-hidden="true"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="#0d211de6" stroke="currentColor"/><path d="M20 19l-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<input type="range" min="0" max="100" step="1" value="50" aria-label="Portion of the timber bridge visible" aria-describedby="guide" id="cut">
+</div>
+<button class="zoom" aria-label="Enlarge the evening view of the bridge"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+<div class="switch variants" role="group" aria-label="Game engine bridge models" hidden>
+<button data-cut="100" aria-pressed="false">Timber</button>
+<button data-cut="50" aria-pressed="false">Compare</button>
+<button data-cut="0" aria-pressed="true">Masonry</button>
+</div>
+</div>
+<div class="switch" role="group" aria-label="Bridge rendering">
+<button aria-pressed="true">Pre-rendered</button>
+<button aria-pressed="false">Game engine</button>
+</div>
+</div>
+<div class="story wrap">
+<div>
+<h2 id="arches">Three arches at Leliesluis</h2>
+<p>Lucas Jansz. Sinck drew this bridge on timber piles around 1618. The first model followed his drawing. A <a href="Notebook.html#reading/0/JOR.LEL">history published in 1665</a> describes the bridge that fell in May 1659. Its three stone arches were only a few years old.</p>
+<p id="guide">Those arches probably stood here in October 1658. <button id="compare">Compare the two models</button> and drag the line across the water. Where the piles broke up the reflection, a strip of sky now reaches under the arch.</p>
+</div>
+<figure class="details">
+<a href="Atlas.html#P4d"><span class="crop" style="--portion:.48;--x:27%;--y:39%"><img src="media/484382a377c9e111cf4b.webp" width="1700" height="930" loading="lazy" alt="Sinck sketched splayed wooden supports beneath the deck of the bridge."></span>Survey, c. 1618<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+<button aria-label="Show the full pre-rendered view of Leliesluis" aria-haspopup="dialog"><span class="crop" style="--portion:.35;--x:21%;--y:55%"><img src="media/f1a42f3f812710821e80.webp" loading="lazy" alt="The reflection of the sky meets the shadow of a sunlit stone arch."></span>Pre-rendered<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<figcaption>Lucas Jansz. Sinck · Stadsarchief Amsterdam, MMSAA01_00692000063 (detail) · Auteursrechtvrij</figcaption>
+</figure>
+</div>
+</section>
+<section id="paving" aria-labelledby="rain">
+<div class="scene">
+<div class="frame">
+<img src="media/d28fdc309a4c0a4233f6.webp" loading="lazy" alt="Sun grazes the upper windows of Nieuwe Leliestraat and glints in pools of water on the paving.">
+<img src="media/9f1c27cfee71402e6e64.webp" loading="lazy" hidden alt="The same street in Unreal Engine, looking west from the canal over the wet stones.">
+<button class="zoom" aria-label="Enlarge the view of Nieuwe Leliestraat"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+</div>
+<div class="switch" role="group" aria-label="Street rendering">
+<button aria-pressed="true">Pre-rendered</button>
+<button aria-pressed="false">Game engine</button>
+</div>
+</div>
+<div class="story wrap">
+<div>
+<h2 id="rain">Where stone meets brick</h2>
+<p>In <a href="Notebook.html#claim/SU047">July 1622</a>, Amsterdam’s mayors reported that stone dealers were blocking the quays. Haulers had to drag their sleds off the stone roadway onto the brick edges. In <a href="Atlas.html#PV1">Jan van der Heyden’s painting</a>, a single row of stones marks that divide.</p>
+<p>Hendrik Keun drew a similar border on the Leliegracht in 1770. The model borrows it for <a href="Map.html#place/LANE.NL">Nieuwe Leliestraat</a>, where the exact paving in 1658 is unknown. After rain, the sun picks out a straight line along the bricks. The sky pools between the uneven stones.</p>
+</div>
+<figure class="details">
+<a href="Atlas.html#PV5"><span class="crop" style="--portion:.307;--x:78%;--y:80.5%"><img src="media/b718191cb57a396d2da8.webp" width="4539" height="3648" loading="lazy" alt="In Keun’s drawing, dark stones run down the middle of the road between strips of lighter brick."></span>Drawing, 1770<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+<button aria-label="Show the full pre-rendered view of Nieuwe Leliestraat" aria-haspopup="dialog"><span class="crop" style="--portion:.345;--x:56%;--y:75%"><img src="media/d28fdc309a4c0a4233f6.webp" loading="lazy" alt="Sunset glints along a straight row of paving beside rainwater pooled on the stones."></span>Pre-rendered<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<figcaption>Hendrik Keun · Stadsarchief Amsterdam, 010097010350 via Wikimedia Commons · Auteursrechtvrij</figcaption>
+</figure>
+</div>
+</section>
+</details>
+<section id="reading" class="about wrap" aria-labelledby="open">
+<h2 id="open">An open project</h2>
+<div>
+<p>The aim is to document Amsterdam as accurately as the surviving evidence allows and build one open world to explore on foot. Blender Cycles renders the views above. The canal studies also show what the game engine can draw in real time. The <a href="Notebook.html#PRI.WES/records">notebook</a> keeps track of what’s known and what’s still uncertain.</p>
+<p>The research, 3D model and code will be available in an open-source repository. Anyone will be able to contribute a record, correct a roofline or improve a reflection in the same shared view of Amsterdam in October 1658.</p>
+</div>
 </section>
 </main>
-<footer><a href="../../index.html">Ryan Sarver</a><a href="Map.html">Project map</a></footer>
-</div>
+<footer class="wrap"><a href="../../index.html">rsarver.io</a><div><a href="Map.html">Project map</a><a href="Atlas.html#P4d">Gallery</a></div></footer>
+<dialog aria-label="Full evening view"><img alt=""><button aria-label="Close full view">×</button></dialog>
+<dialog id="projection" aria-label="Evening on the Prinsengracht">
+<figure>
+<video playsinline controls preload="none" aria-label="A skiff glides toward the middle arch of Leliesluis. Water laps against the quay."></video>
+<figcaption>Pre-rendered in Blender Cycles · 5 seconds · Sound from the game engine</figcaption>
+</figure>
+<button aria-label="Close film">×</button>
+</dialog>
 <script>
-const cut=document.getElementById('cut'),pair=document.getElementById('pair')
-const buttons=document.querySelectorAll('[data-cut]')
+const pair=document.getElementById('pair'),cut=document.getElementById('cut')
+const bridgeButtons=document.querySelectorAll('[data-cut]')
 function showBridge(value){
  const n=Number(value)
  cut.value=n
  pair.style.setProperty('--cut',n+'%')
  pair.querySelector('.seam').hidden=n===0||n===100
  cut.setAttribute('aria-valuetext',n+' percent timber and '+(100-n)+' percent masonry')
- for(const b of buttons)b.setAttribute('aria-pressed',String(+b.dataset.cut===(n===0||n===100?n:50)))
+ const selected=n>0&&n<100?50:n
+ for(const button of bridgeButtons)button.setAttribute('aria-pressed',String(Number(button.dataset.cut)===selected))
 }
 cut.oninput=()=>showBridge(cut.value)
-buttons.forEach(b=>b.onclick=()=>showBridge(b.dataset.cut))
-showBridge(cut.value)
+bridgeButtons.forEach(b=>b.onclick=()=>showBridge(b.dataset.cut))
+showBridge(0)
+for(const bar of document.querySelectorAll('#canals .scene > .switch')){
+ const buttons=bar.querySelectorAll('button')
+ const frame=bar.parentElement.querySelector('.frame')
+ const views=frame.querySelectorAll(':scope > img, :scope > .cross')
+ buttons.forEach((b,index)=>b.onclick=()=>{
+  buttons.forEach((other,i)=>other.setAttribute('aria-pressed',String(i===index)))
+  views.forEach((view,i)=>view.hidden=i!==index)
+  if(frame.contains(pair)){
+   frame.querySelector('.variants').hidden=pair.hidden
+   frame.querySelector('.zoom').hidden=!pair.hidden
+  }
+ })
+}
+document.getElementById('compare').onclick=()=>{
+ document.querySelector('#bridge .scene > .switch button:last-child').click()
+ showBridge(50)
+ cut.focus({preventScroll:true})
+ pair.scrollIntoView({block:'center'})
+}
+const canvas=document.getElementById('canvas'),reveal=canvas.querySelector('input')
+const modes=document.querySelectorAll('[data-paint]')
+function showPainting(n){
+ canvas.hidden=n===0
+ reveal.value=n
+ canvas.style.setProperty('--cut',n+'%')
+ canvas.querySelector('.seam').hidden=n===100
+ reveal.setAttribute('aria-valuetext',n+' percent painting and '+(100-n)+' percent pre-rendered')
+ for(const button of modes)button.setAttribute('aria-pressed',String(Number(button.dataset.paint)===(n===0||n===100?n:50)))
+}
+reveal.oninput=()=>showPainting(+reveal.value)
+modes.forEach(button=>button.onclick=()=>showPainting(+button.dataset.paint))
+document.getElementById('seePainting').onclick=()=>{
+ showPainting(50)
+ reveal.focus({preventScroll:true})
+ canvas.scrollIntoView({block:'center'})
+}
+function openCanal(){
+ if(['#bridge','#paving','#tower'].includes(location.hash))document.getElementById('canals').open=true
+}
+addEventListener('hashchange',openCanal)
+openCanal()
+const dialog=document.querySelector('dialog'),large=dialog.querySelector('img')
+for(const zoom of document.querySelectorAll('.zoom,.details button,.original button'))zoom.onclick=()=>{
+ const frame=zoom.closest('section').querySelector('.frame')
+ let shot=zoom.querySelector('img')||frame.querySelector('img:not([hidden])')
+ if(frame.contains(canvas)&&+reveal.value===100&&!canvas.hidden)shot=canvas.querySelector('img')
+ large.src=shot.src
+ large.alt=shot.alt
+ dialog.setAttribute('aria-label',shot.alt)
+ dialog.showModal()
+}
+dialog.onclick=()=>dialog.close()
+const play=document.getElementById('play'),projection=document.getElementById('projection')
+const clip=projection.querySelector('video')
+play.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!projection.showModal)return
+ e.preventDefault()
+ projection.showModal()
+ if(!clip.src)clip.src=play.href
+ clip.currentTime=0
+ clip.play().catch(()=>clip.focus())
+}
+projection.onclick=e=>{if(e.target===projection||e.target.closest('button'))projection.close()}
+projection.onclose=()=>clip.pause()
 </script>
 </body></html>
