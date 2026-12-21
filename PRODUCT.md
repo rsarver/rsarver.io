@@ -42,7 +42,7 @@ Visitors arrive from Twitter, LinkedIn, email signatures and introductions, most
 
 ## Evidence on Hand
 
-- Investments (confirmed by Ryan, 2026-12-19): Hims, Figma, Loom, Telegram, Shield AI, Warp Sciences, Poolside AI, Flexe. Single-color logo files in assets/logos/.
+- Investments (confirmed by Ryan, 2026-12-19): Hims, Figma, Loom, Telegram, Shield AI, Warp Sciences, Poolside AI, Flexe, Cradle Bio (added 2026-12-21). Single-color logo files in assets/logos/.
 - Top tweets (picked from his most-liked): OpenClaw chief-of-staff article (Apr 2026), AI-designed desk (Dec 2026), why Twitter's product stalled (Apr 2022), #SFHospitalMeals (Mar 2020), Zoom fatigue (Apr 2020).
 - Paper Empires, the VOC series at /stories/voc/ (one chapter a week), AI-produced, hosts Nora and Theo are AI characters.
 - No photo of Ryan in the repo. Do not invent quotes, metrics, or roles.
